@@ -261,35 +261,115 @@ elif st.session_state.stage == "srt":
 #      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "ppdt":
-    st.subheader("Stage 3: PPDT Observation Challenge")
-    st.write("Click the button below to view a scene for **4 seconds**. Memorize every detail!")
+    st.subheader("Stage 3: PPDT Observation Challenge (10 Questions)")
+    st.write("Click each button below to view a scene for **4 seconds**. Memorize every detail! (10 points each)")
 
-    # Track if the flash has already happened
-    if "ppdt_seen" not in st.session_state:
-        st.session_state.ppdt_seen = False
+    # Track which scenes have been flashed
+    for i in range(1, 6):
+        if f"ppdt_seen_{i}" not in st.session_state:
+            st.session_state[f"ppdt_seen_{i}"] = False
 
-    if not st.session_state.ppdt_seen:
-        if st.button("👁️ Flash Scene (4 Seconds)"):
-            placeholder = st.empty()
-            placeholder.warning("📸 **SCENE:** 3 students, 1 broken wooden bridge, heavy rain, and a red school bag floating in the river.")
+    # --- SCENE 1 (Questions 1 & 2) ---
+    st.markdown("### Scene 1")
+    if not st.session_state.ppdt_seen_1:
+        if st.button("👁️ Flash Scene 1 (4 Seconds)"):
+            placeholder1 = st.empty()
+            placeholder1.warning("📸 **SCENE 1:** 3 students, 1 broken wooden bridge, heavy rain, and a red school bag floating in the river.")
             time.sleep(4)
-            placeholder.empty()
-            st.session_state.ppdt_seen = True
+            placeholder1.empty()
+            st.session_state.ppdt_seen_1 = True
             st.rerun()
     else:
-        st.success("Time's up! Answer from memory:")
-        ans_students = st.number_input("1. How many students were in the scene?", min_value=0, max_value=10, step=1)
-        ans_bag = st.text_input("2. What color was the school bag?")
+        st.success("Scene 1 Time's up! Answer from memory:")
+        q1 = st.number_input("1. How many students were in Scene 1?", min_value=0, max_value=20, step=1)
+        q2 = st.text_input("2. What color was the school bag?")
+    st.divider()
 
-        if st.button("Submit Observation ➡️"):
-            if ans_students == 3:
-                st.session_state.score += 10
-            if "red" in ans_bag.strip().lower():
-                st.session_state.score += 10
+    # --- SCENE 2 (Questions 3 & 4) ---
+    st.markdown("### Scene 2")
+    if not st.session_state.ppdt_seen_2:
+        if st.button("👁️ Flash Scene 2 (4 Seconds)"):
+            placeholder2 = st.empty()
+            placeholder2.warning("📸 **SCENE 2:** 4 villagers carrying 2 injured hikers on a bamboo stretcher near a mountain temple at sunset.")
+            time.sleep(4)
+            placeholder2.empty()
+            st.session_state.ppdt_seen_2 = True
+            st.rerun()
+    else:
+        st.success("Scene 2 Time's up! Answer from memory:")
+        q3 = st.number_input("3. How many villagers were carrying the stretcher?", min_value=0, max_value=20, step=1)
+        q4 = st.text_input("4. What material was the stretcher made of?")
+    st.divider()
+
+    # --- SCENE 3 (Questions 5 & 6) ---
+    st.markdown("### Scene 3")
+    if not st.session_state.ppdt_seen_3:
+        if st.button("👁️ Flash Scene 3 (4 Seconds)"):
+            placeholder3 = st.empty()
+            placeholder3.warning("📸 **SCENE 3:** 2 cadets repairing a punctured jeep tire on a desert highway while 1 officer checks a map.")
+            time.sleep(4)
+            placeholder3.empty()
+            st.session_state.ppdt_seen_3 = True
+            st.rerun()
+    else:
+        st.success("Scene 3 Time's up! Answer from memory:")
+        q5 = st.number_input("5. How many cadets were repairing the tire?", min_value=0, max_value=20, step=1)
+        q6 = st.text_input("6. Where was the jeep stranded? (e.g., forest, desert, snow)")
+    st.divider()
+
+    # --- SCENE 4 (Questions 7 & 8) ---
+    st.markdown("### Scene 4")
+    if not st.session_state.ppdt_seen_4:
+        if st.button("👁️ Flash Scene 4 (4 Seconds)"):
+            placeholder4 = st.empty()
+            placeholder4.warning("📸 **SCENE 4:** 5 NCC cadets planting 12 saplings along a railway track while a station master waves a green flag.")
+            time.sleep(4)
+            placeholder4.empty()
+            st.session_state.ppdt_seen_4 = True
+            st.rerun()
+    else:
+        st.success("Scene 4 Time's up! Answer from memory:")
+        q7 = st.number_input("7. How many saplings were being planted?", min_value=0, max_value=20, step=1)
+        q8 = st.text_input("8. What color flag was the station master waving?")
+    st.divider()
+
+    # --- SCENE 5 (Questions 9 & 10) ---
+    st.markdown("### Scene 5")
+    if not st.session_state.ppdt_seen_5:
+        if st.button("👁️ Flash Scene 5 (4 Seconds)"):
+            placeholder5 = st.empty()
+            placeholder5.warning("📸 **SCENE 5:** 6 firefighters rescuing a white dog from the 3rd floor balcony of a burning apartment building.")
+            time.sleep(4)
+            placeholder5.empty()
+            st.session_state.ppdt_seen_5 = True
+            st.rerun()
+    else:
+        st.success("Scene 5 Time's up! Answer from memory:")
+        q9 = st.number_input("9. How many firefighters were in Scene 5?", min_value=0, max_value=20, step=1)
+        q10 = st.text_input("10. What color was the dog?")
+    st.divider()
+
+    # Submit button appears once all 5 scenes are viewed
+    if (st.session_state.ppdt_seen_1 and st.session_state.ppdt_seen_2 and 
+        st.session_state.ppdt_seen_3 and st.session_state.ppdt_seen_4 and 
+        st.session_state.ppdt_seen_5):
+        
+        if st.button("Submit All 10 Observations ➡️"):
+            if q1 == 3: st.session_state.score += 10
+            if "red" in q2.strip().lower(): st.session_state.score += 10
+            if q3 == 4: st.session_state.score += 10
+            if "bamboo" in q4.strip().lower(): st.session_state.score += 10
+            if q5 == 2: st.session_state.score += 10
+            if "desert" in q6.strip().lower(): st.session_state.score += 10
+            if q7 == 12: st.session_state.score += 10
+            if "green" in q8.strip().lower(): st.session_state.score += 10
+            if q9 == 6: st.session_state.score += 10
+            if "white" in q10.strip().lower(): st.session_state.score += 10
             
             st.session_state.stage = "wat"
             st.rerun()
-
+    else:
+        st.warning("Flash all 5 scenes above to unlock the Submit button!")
 # ==========================================
 # STAGE 4: WAT (Word Association Test)
 #      !!!Sainik school Ambikapur!!!
