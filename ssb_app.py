@@ -230,3 +230,6 @@ def ssb_game():
         input(f"Press ENTER when ready to view Picture {idx} for 5 seconds...")
         print("\n************************************************************")
         print(p["scene"])
+Picture {idx} for 5 seconds...")
+        print("\n************************************************************")
+        print(p["scene"])
