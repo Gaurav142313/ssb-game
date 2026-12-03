@@ -120,5 +120,5 @@ SRT_BANK = [
     },
     {
         "situation": "Heavy floods cut off electricity and mobile networks in your neighborhood, and an elderly neighbor needs urgent insulin kept cold.",
-        "options": [
+        "options": 
 
