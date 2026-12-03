@@ -1,157 +1,98 @@
-import streamlit as st
 import time
+import random
 
-# --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator", page_icon="🎖️", layout="centered")
+def ssb_game():
+    print("==========================================")
+    print("   WELCOME TO THE SSB CADET SIMULATOR     ")
+    print("==========================================")
+    name = input("Enter your name, Cadet: ")
+    print(f"\nJai Hind, Cadet {name}! Your 5-day SSB journey begins now.\n")
+    time.sleep(1.5)
 
-# Initialize memory (Session State) so Streamlit remembers your score and progress
-if "stage" not in st.session_state:
-    st.session_state.stage = "welcome"
-if "score" not in st.session_state:
-    st.session_state.score = 0
-if "name" not in st.session_state:
-    st.session_state.name = ""
+    score = 0
 
-# --- HEADER ---
-st.title("🎖️ SSB Cadet Simulator")
-st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
-st.divider()
+    # --- STAGE 1: OIR (Officer Intelligence Rating) ---
+    print("--- STAGE 1: OIR TEST (Logical Reasoning) ---")
+    print("Solve these quick puzzles to clear Screening.\n")
+    time.sleep(1)
 
-# ==========================================
-# STAGE 0: WELCOME SCREEN
-# ==========================================
-if st.session_state.stage == "welcome":
-    st.subheader("Welcome to the Services Selection Board")
-    name_input = st.text_input("Enter your name, Cadet:", placeholder="e.g., Aarav")
-    
-    if st.button("Start 5-Day SSB Journey 🚀"):
-        if name_input.strip():
-            st.session_state.name = name_input.strip()
-            st.session_state.stage = "oir"
-            st.rerun()
-        else:
-            st.warning("Please enter your name before reporting to the board!")
-
-# ==========================================
-# STAGE 1: OIR TEST (Reasoning)
-# ==========================================
-elif st.session_state.stage == "oir":
-    st.subheader(f"Stage 1: OIR Test | Cadet {st.session_state.name}")
-    st.info("Officer Intelligence Rating checks your logical speed and accuracy.")
-
-    q1 = st.radio(
-        "Q1: Find the missing number in the series: 2, 6, 12, 20, 30, ?",
-        ["36", "40", "42", "44"]
-    )
-    
-    q2 = st.text_input("Q2: If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?")
-
-    if st.button("Submit OIR Test ➡️"):
-        if q1 == "42":
-            st.session_state.score += 10
-        if q2.strip().lower() == "west":
-            st.session_state.score += 10
-        
-        st.session_state.stage = "srt"
-        st.rerun()
-
-# ==========================================
-# STAGE 2: SRT (Situation Reaction Test)
-# ==========================================
-elif st.session_state.stage == "srt":
-    st.subheader("Stage 2: Situation Reaction Test (SRT)")
-    st.write("**Situation:** You are going to school for your final exam, and you see an elderly man fall off his bicycle on an empty road. What do you do?")
-
-    choice = st.radio(
-        "Choose the best officer-like reaction:",
-        [
-            "Ignore him because your final exam is more important.",
-            "Stop, help him up, give him water, call his family/ambulance, and rush to your exam.",
-            "Stay with him the whole day and skip your exam."
-        ]
-    )
-
-    if st.button("Submit Reaction ➡️"):
-        if "help him up" in choice:
-            st.session_state.score += 15
-        elif "whole day" in choice:
-            st.session_state.score += 5
-            
-        st.session_state.stage = "ppdt"
-        st.rerun()
-
-# ==========================================
-# STAGE 3: PPDT (Timed Observation Test)
-# ==========================================
-elif st.session_state.stage == "ppdt":
-    st.subheader("Stage 3: PPDT Observation Challenge")
-    st.write("Click the button below to view a scene for **4 seconds**. Memorize every detail!")
-
-    # Track if the flash has already happened
-    if "ppdt_seen" not in st.session_state:
-        st.session_state.ppdt_seen = False
-
-    if not st.session_state.ppdt_seen:
-        if st.button("👁️ Flash Scene (4 Seconds)"):
-            placeholder = st.empty()
-            placeholder.warning("📸 **SCENE:** 3 students, 1 broken wooden bridge, heavy rain, and a red school bag floating in the river.")
-            time.sleep(4)
-            placeholder.empty()
-            st.session_state.ppdt_seen = True
-            st.rerun()
+    # Question 1
+    print("Q1: Find the missing number in the series: 2, 6, 12, 20, 30, ?")
+    ans1 = input("Your Answer: ").strip()
+    if ans1 == "42":
+        print("Correct! (+10 points)\n")
+        score += 10
     else:
-        st.success("Time's up! Answer from memory:")
-        ans_students = st.number_input("1. How many students were in the scene?", min_value=0, max_value=10, step=1)
-        ans_bag = st.text_input("2. What color was the school bag?")
+        print("Incorrect. The pattern is +4, +6, +8, +10, +12. Answer: 42.\n")
 
-        if st.button("Submit Observation ➡️"):
-            if ans_students == 3:
-                st.session_state.score += 10
-            if "red" in ans_bag.strip().lower():
-                st.session_state.score += 10
-            
-            st.session_state.stage = "wat"
-            st.rerun()
-
-# ==========================================
-# STAGE 4: WAT (Word Association Test)
-# ==========================================
-elif st.session_state.stage == "wat":
-    st.subheader("Stage 4: Word Association Test (WAT)")
-    st.write("Write a positive, action-oriented sentence for the word below:")
-    
-    st.markdown("### Word: **FAILURE**")
-    sentence = st.text_input("Your Sentence:", placeholder="e.g., Failure is the stepping stone to success.")
-
-    if st.button("Finish SSB & View Results 🏆"):
-        # Reward writing a meaningful sentence without negative quitter words
-        negative_words = ["quit", "give up", "end", "impossible", "useless"]
-        if len(sentence.split()) >= 3 and not any(word in sentence.lower() for word in negative_words):
-            st.session_state.score += 10
-            
-        st.session_state.stage = "result"
-        st.rerun()
-
-# ==========================================
-# STAGE 5: FINAL SCORECARD
-# ==========================================
-elif st.session_state.stage == "result":
-    st.balloons()
-    st.subheader(f"📋 Final Board Result: Cadet {st.session_state.name}")
-    
-    total = st.session_state.score
-    st.metric(label="Total SSB Score", value=f"{total} / 65")
-
-    if total >= 50:
-        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs). Chest Number 1!")
-    elif total >= 30:
-        st.warning("⚠️ **CONFERENCE OUT.** Very close! Brush up on your observation and quick reasoning.")
+    # Question 2
+    print("Q2: If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?")
+    ans2 = input("Your Answer: ").strip().lower()
+    if ans2 == "west":
+        print("Sharp mind! Since East is coded as West, the sun rises in the West. (+10 points)\n")
+        score += 10
     else:
-        st.error("❌ **SCREENED OUT.** Keep practicing daily and try again, Cadet!")
+        print("Tricky one! In this code, East = West. Answer: West.\n")
 
-    if st.button("🔄 Restart Simulation"):
-        st.session_state.stage = "welcome"
-        st.session_state.score = 0
-        st.session_state.ppdt_seen = False
-        st.rerun()
+    # --- STAGE 2: SRT (Situation Reaction Test) ---
+    print("--- STAGE 2: SITUATION REACTION TEST (SRT) ---")
+    print("Choose the most practical, officer-like action.\n")
+    time.sleep(1)
+
+    print("Situation: You are going to school for your final exam, and you see an elderly man fall off his bicycle on an empty road.")
+    print("1. Ignore him because your exam is more important.")
+    print("2. Stop, help him up, give him water, call his family/ambulance, and then rush to your exam.")
+    print("3. Stay with him the whole day and skip your exam.")
+    
+    ans3 = input("Enter 1, 2, or 3: ").strip()
+    if ans3 == "2":
+        print("Excellent! An officer balances social responsibility with personal duty. (+15 points)\n")
+        score += 15
+    elif ans3 == "3":
+        print("Good heart, but leaving him in safe hands so you don't miss your exam is smarter. (+5 points)\n")
+        score += 5
+    else:
+        print("An officer never ignores someone in need. (0 points)\n")
+
+    # --- STAGE 3: PPDT (Observation Test) ---
+    print("--- STAGE 3: PPDT MEMORY CHALLENGE ---")
+    print("A scenario will flash on your screen for 4 seconds. Remember the details!\n")
+    time.sleep(2)
+
+    scenario = "SCENE: 3 students, 1 broken bridge, heavy rain, a school bag floating in the river."
+    print("************************************************************")
+    print(scenario)
+    print("************************************************************")
+    time.sleep(4)
+
+    # Clear the screen by printing blank lines
+    print("\n" * 40)
+
+    print("Time's up! Answer these two questions about the picture:")
+    q_students = input("1. How many students were in the scene? ").strip()
+    q_weather = input("2. What was the weather like? (e.g., sunny, rainy, snowy): ").strip().lower()
+
+    if q_students == "3":
+        score += 10
+    if "rain" in q_weather:
+        score += 10
+
+    print("\nCalculating your SSB Board Results...")
+    time.sleep(2)
+
+    # --- FINAL RESULT ---
+    print("\n==========================================")
+    print(f"FINAL SCORECARD FOR CADET {name.upper()}")
+    print(f"Total Score: {score} / 55")
+    print("==========================================")
+
+    if score >= 40:
+        print("RESULT: RECOMMENDED! Congratulations, you have the Officer Like Qualities (OLQs)!")
+    elif score >= 25:
+        print("RESULT: CONFERENCE OUT. You were very close! Practice your reasoning and observation.")
+    else:
+        print("RESULT: SCREENED OUT. Keep practicing and try again, Cadet!")
+
+# Run the game
+ssb_game()
 
