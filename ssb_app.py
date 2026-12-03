@@ -376,18 +376,72 @@ elif st.session_state.stage == "ppdt":
 # ==========================================
 elif st.session_state.stage == "wat":
     st.subheader("Stage 4: Word Association Test (WAT)")
-    st.write("Write a positive, action-oriented sentence for the word below:")
+    st.write("Write a positive, action-oriented sentence for each of the 10 words below: (10 points each)")
     
-    st.markdown("### Word: **FAILURE**")
-    sentence = st.text_input("Your Sentence:", placeholder="e.g., Failure is the stepping stone to success.")
+    st.markdown("### 1. Word: **FAILURE**")
+    w1 = st.text_input("Sentence 1:", placeholder="e.g., Failure is the stepping stone to success.")
+
+    st.markdown("### 2. Word: **COURAGE**")
+    w2 = st.text_input("Sentence 2:", placeholder="e.g., Courage helps a leader face tough challenges.")
+
+    st.markdown("### 3. Word: **DANGER**")
+    w3 = st.text_input("Sentence 3:", placeholder="e.g., Calm planning overcomes every danger.")
+
+    st.markdown("### 4. Word: **TEAMWORK**")
+    w4 = st.text_input("Sentence 4:", placeholder="e.g., Teamwork turns difficult missions into victory.")
+
+    st.markdown("### 5. Word: **DEFEAT**")
+    w5 = st.text_input("Sentence 5:", placeholder="e.g., Every defeat teaches a valuable lesson for future wins.")
+
+    st.markdown("### 6. Word: **RESPONSIBILITY**")
+    w6 = st.text_input("Sentence 6:", placeholder="e.g., Accepting responsibility builds true character.")
+
+    st.markdown("### 7. Word: **FEAR**")
+    w7 = st.text_input("Sentence 7:", placeholder="e.g., Determination conquers fear in critical moments.")
+
+    st.markdown("### 8. Word: **DISCIPLINE**")
+    w8 = st.text_input("Sentence 8:", placeholder="e.g., Self-discipline is the foundation of excellence.")
+
+    st.markdown("### 9. Word: **CHALLENGE**")
+    w9 = st.text_input("Sentence 9:", placeholder="e.g., Cadets welcome every challenge with confidence.")
+
+    st.markdown("### 10. Word: **PRESSURE**")
+    w10 = st.text_input("Sentence 10:", placeholder="e.g., Sharp focus turns pressure into peak performance.")
 
     if st.button("Finish SSB & View Results 🏆"):
-        # Reward writing a meaningful sentence without negative quitter words
-        negative_words = ["quit", "give up", "end", "impossible", "useless"]
-        if len(sentence.split()) >= 3 and not any(word in sentence.lower() for word in negative_words):
-            st.session_state.score += 10
+        negative_words = ["quit", "give up", "end", "impossible", "useless", "afraid", "never", "weak"]
+        all_sentences = [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10]
+
+        for s in all_sentences:
+            if len(s.split()) >= 3 and not any(word in s.lower() for word in negative_words):
+                st.session_state.score += 10
             
         st.session_state.stage = "result"
+        st.rerun()
+
+# ==========================================
+# STAGE 5: FINAL SCORECARD (Updated for 450 pts)
+# ==========================================
+elif st.session_state.stage == "result":
+    st.balloons()
+    st.subheader(f"📋 Final Board Result: Cadet {st.session_state.name}")
+    
+    total = st.session_state.score
+    # 100 (OIR) + 150 (SRT) + 100 (PPDT) + 100 (WAT) = 450
+    st.metric(label="Total SSB Score", value=f"{total} / 450")
+
+    if total >= 340:
+        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs) across all 40 questions! Chest Number 1!")
+    elif total >= 225:
+        st.warning("⚠️ **CONFERENCE OUT.** Very close! Brush up on your observation and quick reasoning.")
+    else:
+        st.error("❌ **SCREENED OUT.** Keep practicing daily and try again, Cadet!")
+
+    if st.button("🔄 Restart Simulation"):
+        st.session_state.stage = "welcome"
+        st.session_state.score = 0
+        for i in range(1, 6):
+            st.session_state[f"ppdt_seen_{i}"] = False
         st.rerun()
 
 # ==========================================
@@ -399,11 +453,11 @@ elif st.session_state.stage == "result":
     st.subheader(f"📋 Final Board Result: Cadet {st.session_state.name}")
     
     total = st.session_state.score
-    st.metric(label="Total SSB Score", value=f"{total} / 65")
+    st.metric(label="Total SSB Score", value=f"{total} / 450")
 
-    if total >= 50:
-        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs). Chest Number 1!")
-    elif total >= 30:
+    if total >= 340:
+        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs) across all 40 questions. Chest Number 1!")
+    elif total >= 225:
         st.warning("⚠️ **CONFERENCE OUT.** Very close! Brush up on your observation and quick reasoning.")
     else:
         st.error("❌ **SCREENED OUT.** Keep practicing daily and try again, Cadet!")
@@ -411,7 +465,11 @@ elif st.session_state.stage == "result":
     if st.button("🔄 Restart Simulation"):
         st.session_state.stage = "welcome"
         st.session_state.score = 0
-        st.session_state.ppdt_seen = False
+        st.session_state.ppdt_seen_1 = False
+        st.session_state.ppdt_seen_2 = False
+        st.session_state.ppdt_seen_3 = False
+        st.session_state.ppdt_seen_4 = False
+        st.session_state.ppdt_seen_5 = False
         st.rerun()
 
 
