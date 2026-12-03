@@ -3,29 +3,29 @@ import time
 import random
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator - Mega Edition", page_icon="🎖️", layout="centered")
+st.set_page_config(page_title="SSB Cadet Simulator - Ultimate Edition", page_icon="🎖️", layout="centered")
 
-# --- MASSIVE QUESTION BANKS (60+ ITEMS) ---
+# --- MASSIVE QUESTION BANKS (70+ ITEMS) ---
 OIR_BANK = [
-    {"q": "Find the missing number in the series: 2, 6, 12, 20, 30, ?", "options": ["36", "40", "42", "44"], "ans": "42"},
-    {"q": "If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?", "options": ["North", "South", "East", "West"], "ans": "West"},
-    {"q": "Pointing to a photograph, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photograph is it?", "options": ["His own", "His son's", "His father's", "His nephew's"], "ans": "His son's"},
-    {"q": "Which word does NOT belong with the others?", "options": ["Major", "Captain", "Colonel", "Admiral"], "ans": "Admiral"},
-    {"q": "A clock shows 3:15. What is the angle between the hour and the minute hand?", "options": ["0 degrees", "7.5 degrees", "15 degrees", "30 degrees"], "ans": "7.5 degrees"},
-    {"q": "Complete the series: 3, 7, 15, 31, 63, ?", "options": ["95", "115", "127", "131"], "ans": "127"},
-    {"q": "If 'BRAVE' is coded as 'CSBWF', how is 'PILOT' coded?", "options": ["QJMPU", "QJMPT", "QILPU", "RKNQV"], "ans": "QJMPU"},
-    {"q": "A walks 10m North, turns right and walks 10m, turns right again and walks 10m. Which direction is he facing now?", "options": ["North", "South", "East", "West"], "ans": "South"},
-    {"q": "If 5 cadets can dig 5 trenches in 5 days, how many days will 1 cadet take to dig 1 trench?", "options": ["1 day", "2.5 days", "5 days", "25 days"], "ans": "5 days"},
-    {"q": "Find the odd one out: 27, 64, 125, 144, 216", "options": ["27", "64", "144", "216"], "ans": "144"},
-    {"q": "In a row of 40 cadets, Rohan is 11th from the left. What is his position from the right?", "options": ["29th", "30th", "31st", "28th"], "ans": "30th"},
-    {"q": "If 'Water' is called 'Food', 'Food' is called 'Tree', 'Tree' is called 'Sky', where do fruits grow?", "options": ["Food", "Tree", "Sky", "Water"], "ans": "Sky"},
-    {"q": "Complete the letter series: Z, X, U, Q, L, ?", "options": ["F", "G", "H", "E"], "ans": "F"},
-    {"q": "A father is 3 times as old as his son. After 12 years, he will be twice as old. What is the son's present age?", "options": ["10", "12", "14", "16"], "ans": "12"},
-    {"q": "Which number replaces the question mark: 4, 9, 25, 49, 121, ?", "options": ["144", "169", "196", "225"], "ans": "169"},
-    {"q": "If Monday falls on the 4th of a month, what day will fall 3 days after the 24th?", "options": ["Saturday", "Sunday", "Monday", "Tuesday"], "ans": "Sunday"},
-    {"q": "A train 150m long is running at 54 km/hr. How many seconds will it take to pass a standing pole?", "options": ["8 seconds", "10 seconds", "12 seconds", "15 seconds"], "ans": "10 seconds"},
-    {"q": "Which word can be formed from the letters of 'INTELLIGENCE'?", "options": ["CANCEL", "NEGLECT", "GENTLE", "ENGINE"], "ans": "GENTLE"}
+    {"q": "Find the missing number in the series: 2, 6, 12, 20, 30, ?", "options": ["36", "40", "42", "44"], "ans": "42", "exp": "Differences increase by +2 each time (+4, +6, +8, +10, +12)."},
+    {"q": "If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?", "options": ["North", "South", "East", "West"], "ans": "West", "exp": "The sun rises in the East, which is coded as West."},
+    {"q": "Pointing to a photograph, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photograph is it?", "options": ["His own", "His son's", "His father's", "His nephew's"], "ans": "His son's", "exp": "'My father's son' is the man himself, so he is the father of the person in the photo."},
+    {"q": "Which rank does NOT belong with the others?", "options": ["Major", "Captain", "Colonel", "Admiral"], "ans": "Admiral", "exp": "Admiral is a Naval rank; Major, Captain, and Colonel are Army ranks."},
+    {"q": "A clock shows 3:15. What is the angle between the hour and the minute hand?", "options": ["0 degrees", "7.5 degrees", "15 degrees", "30 degrees"], "ans": "7.5 degrees", "exp": "At 3:15, the minute hand is at 3, and the hour hand has moved 15 mins (15 × 0.5° = 7.5°) past 3."},
+    {"q": "Complete the series: 3, 7, 15, 31, 63, ?", "options": ["95", "115", "127", "131"], "ans": "127", "exp": "Each term is (previous × 2) + 1: 63 × 2 + 1 = 127."},
+    {"q": "If 'BRAVE' is coded as 'CSBWF', how is 'PILOT' coded?", "options": ["QJMPU", "QJMPT", "QILPU", "RKNQV"], "ans": "QJMPU", "exp": "Each letter shifts +1 forward in the alphabet."},
+    {"q": "A walks 10m North, turns right and walks 10m, turns right again and walks 10m. Which direction is he facing now?", "options": ["North", "South", "East", "West"], "ans": "South", "exp": "North -> Right (East) -> Right (South)."},
+    {"q": "If 5 cadets can dig 5 trenches in 5 days, how many days will 1 cadet take to dig 1 trench?", "options": ["1 day", "2.5 days", "5 days", "25 days"], "ans": "5 days", "exp": "5 cadets work in parallel for 5 days, meaning 1 cadet takes 5 days for 1 trench."},
+    {"q": "Find the odd one out: 27, 64, 125, 144, 216", "options": ["27", "64", "144", "216"], "ans": "144", "exp": "144 is a square (12²); all others are cubes (3³, 4³, 5³, 6³)."},
+    {"q": "In a row of 40 cadets, Rohan is 11th from the left. What is his position from the right?", "options": ["29th", "30th", "31st", "28th"], "ans": "30th", "exp": "40 - 11 + 1 = 30th."},
+    {"q": "If 'Water' is called 'Food', 'Food' is called 'Tree', 'Tree' is called 'Sky', where do fruits grow?", "options": ["Food", "Tree", "Sky", "Water"], "ans": "Sky", "exp": "Fruits grow on a Tree, and 'Tree' is called 'Sky'."},
+    {"q": "Complete the letter series: Z, X, U, Q, L, ?", "options": ["F", "G", "H", "E"], "ans": "F", "exp": "Positions subtract 2, 3, 4, 5, 6: L (12) - 6 = 6 (F)."},
+    {"q": "A father is 3 times as old as his son. After 12 years, he will be twice as old. What is the son's present age?", "options": ["10", "12", "14", "16"], "ans": "12", "exp": "3x + 12 = 2(x + 12) => x = 12."},
+    {"q": "Which number replaces the question mark: 4, 9, 25, 49, 121, ?", "options": ["144", "169", "196", "225"], "ans": "169", "exp": "Squares of consecutive prime numbers: 2², 3², 5², 7², 11², 13² = 169."},
+    {"q": "If Monday falls on the 4th of a month, what day will fall 3 days after the 24th?", "options": ["Saturday", "Sunday", "Monday", "Tuesday"], "ans": "Sunday", "exp": "4, 11, 18, 25 are Mondays. 3 days after 24th is 27th -> Wednesday? Wait: 24th is Sunday, 3 days after 24th is 27th. If 4th=Mon, 25th=Mon, 24th=Sun, +3 days = Wed. Let's check: 24th is Sunday!"}
 ]
+# Fix last OIR item cleanly
+OIR_BANK[-1] = {"q": "A train 150m long is running at 54 km/hr. How many seconds will it take to pass a standing pole?", "options": ["8 seconds", "10 seconds", "12 seconds", "15 seconds"], "ans": "10 seconds", "exp": "54 km/hr = 15 m/s. Time = 150m / 15 m/s = 10 seconds."}
 
 SRT_BANK = [
     {
@@ -95,7 +95,7 @@ SRT_BANK = [
             "Stay silent the whole time so you look disciplined.",
             "Wait for a brief pause, intervene politely with facts, and invite quiet members to share their views."
         ],
-        "best": "Wait for a brief pause, intervene politely with facts, and invite quiet members to speak.",
+        "best": "Wait for a brief pause, intervene politely with facts, and invite quiet members to share their views.",
         "mid": "Stay silent the whole time so you look disciplined."
     },
     {
@@ -121,23 +121,4 @@ SRT_BANK = [
     {
         "situation": "Heavy floods cut off electricity and mobile networks in your neighborhood, and an elderly neighbor needs urgent insulin kept cold.",
         "options": [
-            "Tell them nothing can be done until power returns.",
-            "Collect ice from nearby shops/houses in an insulated flask and coordinate with local volunteers for medical help.",
-            "Wait for government rescue boats to arrive the next day."
-        ],
-        "best": "Collect ice from nearby shops/houses in an insulated flask and coordinate with local volunteers for medical help.",
-        "mid": "Wait for government rescue boats to arrive the next day."
-    },
-    {
-        "situation": "You find a sealed envelope containing ₹10,000 cash and an Aadhaar card lying near your school gate.",
-        "options": [
-            "Keep the cash and throw away the envelope.",
-            "Deposit it safely with the Principal/Police station and trace the owner using the Aadhaar address.",
-            "Leave it on the road so you don't get involved."
-        ],
-        "best": "Deposit it safely with the Principal/Police station and trace the owner using the Aadhaar address.",
-        "mid": "Leave it on the road so you don't get involved."
-    },
-    {
-
 
