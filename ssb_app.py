@@ -3,44 +3,70 @@ import time
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
-import base64
+# --- INDIAN AIR FORCE (IAF) THEME & STYLING ---
+st.markdown("""
+    <style>
+    /* Main Page Background: Deep IAF Navy Blue Gradient */
+    .stApp {
+        background: linear-gradient(135deg, #071326 0%, #0d254c 50%, #050d1a 100%);
+        color: #e8eef5;
+    }
 
-# --- LOAD LOCAL BACKGROUND IMAGE + IAF NAVY BLUE TINT ---
-def set_iaf_background(image_file):
-    with open(image_file, "rb") as f:
-        encoded = base64.b64encode(f.read()).decode()
-    st.markdown(f"""
-        <style>
-        .stApp {{
-            background-image: linear-gradient(rgba(7, 19, 38, 0.82), rgba(13, 37, 76, 0.88)),
-                              url("data:image/jpeg;base64,{encoded}");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: #e8eef5;
-        }}
-        h1 {{
-            color: #38bdf8 !important;
-            text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.5);
-        }}
-        h2, h3 {{
-            color: #cbd5e1 !important;
-        }}
-        .stButton > button {{
-            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
-            color: #041024;
-            font-weight: bold;
-            border-radius: 8px;
-            border: 2px solid #e2e8f0;
-        }}
-        .stRadio label, .stTextInput label, .stNumberInput label, p, li {{
-            color: #f1f5f9 !important;
-        }}
-        </style>
-    """, unsafe_allow_html=True)
+    /* Headings in Sky Blue & Metallic Silver */
+    h1 {
+        color: #38bdf8 !important;
+        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.4);
+        font-family: 'Trebuchet MS', sans-serif;
+        letter-spacing: 1px;
+    }
+    h2, h3 {
+        color: #cbd5e1 !important;
+        font-family: 'Trebuchet MS', sans-serif;
+    }
 
-set_iaf_background("bg.jpg")
+    /* Buttons styled like IAF Squadron Badges (Sky Blue & Silver) */
+    .stButton > button {
+        background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+        color: #041024;
+        font-weight: bold;
+        border-radius: 8px;
+        border: 2px solid #e2e8f0;
+        padding: 0.55rem 1.3rem;
+        box-shadow: 0px 4px 12px rgba(2, 132, 199, 0.4);
+        transition: 0.3s;
+    }
+    .stButton > button:hover {
+        background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 100%);
+        color: #071326;
+        border-color: #38bdf8;
+        transform: scale(1.03);
+    }
 
+    /* Input Boxes & Text Visibility */
+    .stTextInput > div > div > input, .stNumberInput > div > div > input {
+        background-color: #0f294a !important;
+        color: #ffffff !important;
+        border: 1px solid #38bdf8 !important;
+        border-radius: 6px;
+    }
+
+    /* Radio Buttons & Labels in Crisp Silver-White */
+    .stRadio label, .stTextInput label, .stNumberInput label, p, li {
+        color: #e2e8f0 !important;
+        font-size: 1.05rem;
+    }
+
+    /* Progress Bar in Sky Blue */
+    .stProgress > div > div > div > div {
+        background-color: #38bdf8;
+    }
+
+    /* Dividers in Metallic Silver */
+    hr {
+        border-color: rgba(203, 213, 225, 0.25);
+    }
+    </style>
+""", unsafe_allow_html=True)
 
 # Initialize memory (Session State) so Streamlit remembers your score and progress
 if "stage" not in st.session_state:
