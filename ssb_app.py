@@ -77,7 +77,7 @@ if "name" not in st.session_state:
     st.session_state.name = ""
 
 # --- HEADER ---
-st.title("🎖️ SSB Cadet Simulator(SSAP)")
+st.title("🎖️ SSB PREPARATION FOR CADETS (SPECIALLY FOR CADETS OF SAINIK AND OTHER MILLITARY SCHOOLS)")
 st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
 st.divider()
 
