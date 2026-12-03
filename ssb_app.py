@@ -3,6 +3,44 @@ import time
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
+# --- CUSTOM DEFENCE THEME & BACKGROUND ---
+st.markdown("""
+    <style>
+    /* Main Page Background (Dark Olive Tactical Gradient) */
+    .stApp {
+        background: linear-gradient(135deg, #1b261b 0%, #2c3e2c 50%, #141c14 100%);
+        color: #f4f6f0;
+    }
+
+    /* Headings in Gold/Khaki */
+    h1, h2, h3 {
+        color: #e6c25b !important;
+        font-family: 'Trebuchet MS', sans-serif;
+    }
+
+    /* Make all Buttons look like Military Badges */
+    .stButton > button {
+        background-color: #c59b27;
+        color: #111811;
+        font-weight: bold;
+        border-radius: 8px;
+        border: 2px solid #f0d57c;
+        padding: 0.5rem 1.2rem;
+        transition: 0.3s;
+    }
+    .stButton > button:hover {
+        background-color: #e6c25b;
+        color: #000000;
+        transform: scale(1.03);
+    }
+
+    /* Input boxes & Radio text visibility */
+    .stRadio label, .stTextInput label, .stNumberInput label, p {
+        color: #f4f6f0 !important;
+        font-size: 1.05rem;
+    }
+    </style>
+""", unsafe_allow_html=True)
 
 # Initialize memory (Session State) so Streamlit remembers your score and progress
 if "stage" not in st.session_state:
