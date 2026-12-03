@@ -48,6 +48,46 @@ elif st.session_state.stage == "oir":
     
     q2 = st.text_input("Q2: If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?")
 
+    q3 = st.radio(
+        "Q3: Complete the series: 3, 7, 15, 31, 63, ?",
+        ["95", "115", "127", "131"]
+    )
+
+    q4 = st.radio(
+        "Q4: Which rank does NOT belong with the others?",
+        ["Major", "Captain", "Colonel", "Admiral"]
+    )
+
+    q5 = st.radio(
+        "Q5: A clock shows 3:15. What is the angle between the hour and the minute hand?",
+        ["0 degrees", "7.5 degrees", "15 degrees", "30 degrees"]
+    )
+
+    q6 = st.radio(
+        "Q6: If 5 cadets can dig 5 trenches in 5 days, how many days will 1 cadet take to dig 1 trench?",
+        ["1 day", "2.5 days", "5 days", "25 days"]
+    )
+
+    q7 = st.radio(
+        "Q7: Pointing to a photo, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photo is it?",
+        ["His own", "His son's", "His father's", "His nephew's"]
+    )
+
+    q8 = st.radio(
+        "Q8: A walks 10m North, turns right and walks 10m, turns right again and walks 10m. Which direction is he facing now?",
+        ["North", "South", "East", "West"]
+    )
+
+    q9 = st.radio(
+        "Q9: Find the odd number out: 27, 64, 125, 144, 216",
+        ["27", "64", "144", "216"]
+    )
+
+    q10 = st.radio(
+        "Q10: In a row of 40 cadets, Rohan is 11th from the left. What is his position from the right?",
+        ["29th", "30th", "31st", "28th"]
+    )
+
     if st.button("Submit OIR Test ➡️"):
         if q1 == "42":
             st.session_state.score += 10
