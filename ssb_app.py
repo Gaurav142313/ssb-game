@@ -2,7 +2,7 @@ import streamlit as st
 import time
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator", page_icon="🎖️", layout="centered")
+st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
 
 # Initialize memory (Session State) so Streamlit remembers your score and progress
 if "stage" not in st.session_state:
@@ -13,12 +13,13 @@ if "name" not in st.session_state:
     st.session_state.name = ""
 
 # --- HEADER ---
-st.title("🎖️ SSB Cadet Simulator")
+st.title("🎖️ SSB Cadet Simulator(SSAP)")
 st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
 st.divider()
 
 # ==========================================
 # STAGE 0: WELCOME SCREEN
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 if st.session_state.stage == "welcome":
     st.subheader("Welcome to the Services Selection Board")
@@ -34,6 +35,7 @@ if st.session_state.stage == "welcome":
 
 # ==========================================
 # STAGE 1: OIR TEST (Reasoning)
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "oir":
     st.subheader(f"Stage 1: OIR Test | Cadet {st.session_state.name}")
@@ -57,6 +59,7 @@ elif st.session_state.stage == "oir":
 
 # ==========================================
 # STAGE 2: SRT (Situation Reaction Test)
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "srt":
     st.subheader("Stage 2: Situation Reaction Test (SRT)")
@@ -82,6 +85,7 @@ elif st.session_state.stage == "srt":
 
 # ==========================================
 # STAGE 3: PPDT (Timed Observation Test)
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "ppdt":
     st.subheader("Stage 3: PPDT Observation Challenge")
@@ -115,6 +119,7 @@ elif st.session_state.stage == "ppdt":
 
 # ==========================================
 # STAGE 4: WAT (Word Association Test)
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "wat":
     st.subheader("Stage 4: Word Association Test (WAT)")
@@ -134,6 +139,7 @@ elif st.session_state.stage == "wat":
 
 # ==========================================
 # STAGE 5: FINAL SCORECARD
+#      !!!Sainik school Ambikapur!!!
 # ==========================================
 elif st.session_state.stage == "result":
     st.balloons()
