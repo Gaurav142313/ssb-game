@@ -2,7 +2,7 @@ import streamlit as st
 import time
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator", page_icon="🎖️", layout="centered")
+st.set_page_config(page_title="SSB(Service selection boaard)", page_icon="🎖️", layout="centered")
 
 # Initialize memory (Session State) so Streamlit remembers your score and progress
 if "stage" not in st.session_state:
@@ -13,7 +13,7 @@ if "name" not in st.session_state:
     st.session_state.name = ""
 
 # --- HEADER ---
-st.title("🎖️ SSB Cadet Simulator")
+st.title("🎖️ SSB Cadet Simulator(SSAP)")
 st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
 st.divider()
 
