@@ -3,7 +3,7 @@ import time
 import random
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Full-Length Simulator", page_icon="🎖️", layout="centered")
+st.set_page_config(page_title="SSB Full-Length Simulator(SSAP)", page_icon="🎖️", layout="centered")
 
 # --- MASSIVE QUESTION BANKS (40+ ITEMS) ---
 OIR_BANK = [
