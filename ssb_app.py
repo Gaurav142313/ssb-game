@@ -8,7 +8,7 @@ def ssb_game():
     name = input("Enter your name, Cadet: ").strip()
     if not name:
         name = "Cadet"
-    print(f"\nJai Hind, Cadet {name}! Your 5-Stage SSB Assessment begins now.")
+    print("\nJai Hind, Cadet " + name + "! Your 5-Stage SSB Assessment begins now.")
     print("Answer carefully. Every stage tests your Officer Like Qualities (OLQs).\n")
     time.sleep(2)
 
@@ -78,13 +78,13 @@ def ssb_game():
 
     selected_oir = random.sample(oir_bank, 8)
     for idx, item in enumerate(selected_oir, 1):
-        print(f"Q{idx}: {item['q']}")
+        print("Q" + str(idx) + ": " + item["q"])
         user_ans = input("Your Answer: ").strip().lower()
         if user_ans in item["ans"]:
             print("Correct! (+10 points)\n")
             score += 10
         else:
-            print(f"Incorrect. ({item['hint']})\n")
+            print("Incorrect. (" + item["hint"] + ")\n")
         time.sleep(0.5)
 
     # =====================================================
@@ -171,7 +171,7 @@ def ssb_game():
 
     selected_srt = random.sample(srt_bank, 6)
     for idx, item in enumerate(selected_srt, 1):
-        print(f"Situation {idx}: {item['sit']}")
+        print("Situation " + str(idx) + ": " + item["sit"])
         for opt in item["opts"]:
             print(opt)
         ans = input("Enter 1, 2, or 3: ").strip()
@@ -227,9 +227,7 @@ def ssb_game():
 
     selected_ppdt = random.sample(ppdt_bank, 2)
     for idx, p in enumerate(selected_ppdt, 1):
-        input(f"Press ENTER when ready to view Picture {idx} for 5 seconds...")
+        input("Press ENTER when ready to view Picture " + str(idx) + " for 5 seconds...")
         print("\n************************************************************")
         print(p["scene"])
-Picture {idx} for 5 seconds...")
-        print("\n************************************************************")
-        print(p["scene"])
+
