@@ -7,10 +7,14 @@ st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", pa
 st.markdown("""
     <style>
     /* Main Page Background (Dark Olive Tactical Gradient) */
-    .stApp {
-        background: linear-gradient(135deg, #1b261b 0%, #2c3e2c 50%, #141c14 100%);
-        color: #f4f6f0;
+        .stApp {
+        background-image: linear-gradient(rgba(15, 25, 15, 0.82), rgba(15, 25, 15, 0.88)),
+                          url("https://unsplash.com");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
     }
+
 
     /* Headings in Gold/Khaki */
     h1, h2, h3 {
