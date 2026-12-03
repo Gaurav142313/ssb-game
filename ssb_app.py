@@ -3,35 +3,28 @@ import time
 import random
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator", page_icon="🎖️", layout="centered")
+st.set_page_config(page_title="SSB Cadet Simulator - Mega Edition", page_icon="🎖️", layout="centered")
 
-# --- QUESTION BANKS ---
+# --- MASSIVE QUESTION BANKS (60+ ITEMS) ---
 OIR_BANK = [
-    {
-        "q": "Find the missing number in the series: 2, 6, 12, 20, 30, ?",
-        "options": ["36", "40", "42", "44"],
-        "ans": "42"
-    },
-    {
-        "q": "If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?",
-        "options": ["North", "South", "East", "West"],
-        "ans": "West"
-    },
-    {
-        "q": "Pointing to a photograph, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photograph is it?",
-        "options": ["His own", "His son's", "His father's", "His nephew's"],
-        "ans": "His son's"
-    },
-    {
-        "q": "Which word does NOT belong with the others?",
-        "options": ["Major", "Captain", "Colonel", "Admiral"],
-        "ans": "Admiral"
-    },
-    {
-        "q": "A clock shows 3:15. What is the angle between the hour and the minute hand?",
-        "options": ["0 degrees", "7.5 degrees", "15 degrees", "30 degrees"],
-        "ans": "7.5 degrees"
-    }
+    {"q": "Find the missing number in the series: 2, 6, 12, 20, 30, ?", "options": ["36", "40", "42", "44"], "ans": "42"},
+    {"q": "If NORTH is coded as SOUTH, and EAST is coded as WEST, where does the sun rise?", "options": ["North", "South", "East", "West"], "ans": "West"},
+    {"q": "Pointing to a photograph, a man said, 'I have no brother or sister, but that man's father is my father's son.' Whose photograph is it?", "options": ["His own", "His son's", "His father's", "His nephew's"], "ans": "His son's"},
+    {"q": "Which word does NOT belong with the others?", "options": ["Major", "Captain", "Colonel", "Admiral"], "ans": "Admiral"},
+    {"q": "A clock shows 3:15. What is the angle between the hour and the minute hand?", "options": ["0 degrees", "7.5 degrees", "15 degrees", "30 degrees"], "ans": "7.5 degrees"},
+    {"q": "Complete the series: 3, 7, 15, 31, 63, ?", "options": ["95", "115", "127", "131"], "ans": "127"},
+    {"q": "If 'BRAVE' is coded as 'CSBWF', how is 'PILOT' coded?", "options": ["QJMPU", "QJMPT", "QILPU", "RKNQV"], "ans": "QJMPU"},
+    {"q": "A walks 10m North, turns right and walks 10m, turns right again and walks 10m. Which direction is he facing now?", "options": ["North", "South", "East", "West"], "ans": "South"},
+    {"q": "If 5 cadets can dig 5 trenches in 5 days, how many days will 1 cadet take to dig 1 trench?", "options": ["1 day", "2.5 days", "5 days", "25 days"], "ans": "5 days"},
+    {"q": "Find the odd one out: 27, 64, 125, 144, 216", "options": ["27", "64", "144", "216"], "ans": "144"},
+    {"q": "In a row of 40 cadets, Rohan is 11th from the left. What is his position from the right?", "options": ["29th", "30th", "31st", "28th"], "ans": "30th"},
+    {"q": "If 'Water' is called 'Food', 'Food' is called 'Tree', 'Tree' is called 'Sky', where do fruits grow?", "options": ["Food", "Tree", "Sky", "Water"], "ans": "Sky"},
+    {"q": "Complete the letter series: Z, X, U, Q, L, ?", "options": ["F", "G", "H", "E"], "ans": "F"},
+    {"q": "A father is 3 times as old as his son. After 12 years, he will be twice as old. What is the son's present age?", "options": ["10", "12", "14", "16"], "ans": "12"},
+    {"q": "Which number replaces the question mark: 4, 9, 25, 49, 121, ?", "options": ["144", "169", "196", "225"], "ans": "169"},
+    {"q": "If Monday falls on the 4th of a month, what day will fall 3 days after the 24th?", "options": ["Saturday", "Sunday", "Monday", "Tuesday"], "ans": "Sunday"},
+    {"q": "A train 150m long is running at 54 km/hr. How many seconds will it take to pass a standing pole?", "options": ["8 seconds", "10 seconds", "12 seconds", "15 seconds"], "ans": "10 seconds"},
+    {"q": "Which word can be formed from the letters of 'INTELLIGENCE'?", "options": ["CANCEL", "NEGLECT", "GENTLE", "ENGINE"], "ans": "GENTLE"}
 ]
 
 SRT_BANK = [
@@ -74,165 +67,77 @@ SRT_BANK = [
         ],
         "best": "Raise an alarm, alert teachers/staff, cut off the main power switch, and use a fire extinguisher.",
         "mid": "Run away from the building immediately."
-    }
-]
-
-PPDT_BANK = [
-    {
-        "scene": "📸 **SCENE:** 3 students, 1 broken wooden bridge, heavy rain, and a red school bag floating in the river.",
-        "q1": "How many students were in the scene?",
-        "ans1": 3,
-        "q2": "What color was the school bag?",
-        "ans2": "red"
     },
     {
-        "scene": "📸 **SCENE:** 4 villagers carrying 2 injured hikers on a bamboo stretcher near a mountain temple at sunset.",
-        "q1": "How many villagers were carrying the stretcher?",
-        "ans1": 4,
-        "q2": "What was the stretcher made of?",
-        "ans2": "bamboo"
+        "situation": "You are captain of your school football team. Just 10 minutes before the final match, your star goalkeeper twists his ankle. What do you do?",
+        "options": [
+            "Forfeit the match since you cannot win without him.",
+            "Arrange first-aid for him, put the reserve keeper in goal, motivate the team, and play smart.",
+            "Force the injured goalkeeper to play anyway."
+        ],
+        "best": "Arrange first-aid for him, put the reserve keeper in goal, motivate the team, and play smart.",
+        "mid": "Forfeit the match since you cannot win without him."
     },
     {
-        "scene": "📸 **SCENE:** 2 cadets repairing a punctured jeep tire on a desert highway while 1 officer checks a map.",
-        "q1": "How many cadets were repairing the tire?",
-        "ans1": 2,
-        "q2": "Where was the jeep stranded? (e.g., forest, desert, snow)",
-        "ans2": "desert"
-    }
-]
-
-WAT_BANK = ["FAILURE", "COURAGE", "DANGER", "TEAMWORK", "DEFEAT", "RESPONSIBILITY", "CHALLENGE"]
-
-# --- INITIALIZE SESSION STATE ---
-if "stage" not in st.session_state:
-    st.session_state.stage = "welcome"
-if "score" not in st.session_state:
-    st.session_state.score = 0
-if "name" not in st.session_state:
-    st.session_state.name = ""
-
-# Pick random questions once per game session
-if "oir_qs" not in st.session_state:
-    st.session_state.oir_qs = random.sample(OIR_BANK, 4)
-if "srt_qs" not in st.session_state:
-    st.session_state.srt_qs = random.sample(SRT_BANK, 3)
-if "ppdt_q" not in st.session_state:
-    st.session_state.ppdt_q = random.choice(PPDT_BANK)
-if "wat_words" not in st.session_state:
-    st.session_state.wat_words = random.sample(WAT_BANK, 3)
-
-# --- HEADER ---
-st.title("🎖️ SSB Cadet Simulator")
-st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
-st.divider()
-
-# ==========================================
-# STAGE 0: WELCOME SCREEN
-# ==========================================
-if st.session_state.stage == "welcome":
-    st.subheader("Welcome to the Services Selection Board")
-    st.write("You will face **4 OIR puzzles**, **3 SRT situations**, **1 PPDT memory flash**, and **3 WAT words**.")
-    name_input = st.text_input("Enter your name, Cadet:", placeholder="e.g., Aarav")
-    
-    if st.button("Start 5-Day SSB Journey 🚀"):
-        if name_input.strip():
-            st.session_state.name = name_input.strip()
-            st.session_state.stage = "oir"
-            st.rerun()
-        else:
-            st.warning("Please enter your name before reporting to the board!")
-
-# ==========================================
-# STAGE 1: OIR TEST (4 Questions)
-# ==========================================
-elif st.session_state.stage == "oir":
-    st.subheader(f"Stage 1: OIR Test | Cadet {st.session_state.name}")
-    st.info("Solve all 4 Officer Intelligence Rating questions (10 points each).")
-
-    user_oir_answers = []
-    for i, item in enumerate(st.session_state.oir_qs):
-        ans = st.radio(f"Q{i+1}: {item['q']}", item["options"], key=f"oir_{i}")
-        user_oir_answers.append(ans)
-        st.write("")
-
-    if st.button("Submit OIR Test ➡️"):
-        for i, item in enumerate(st.session_state.oir_qs):
-            if user_oir_answers[i] == item["ans"]:
-                st.session_state.score += 10
-        st.session_state.stage = "srt"
-        st.rerun()
-
-# ==========================================
-# STAGE 2: SRT (3 Situations)
-# ==========================================
-elif st.session_state.stage == "srt":
-    st.subheader("Stage 2: Situation Reaction Test (SRT)")
-    st.info("Choose the most practical, officer-like action for all 3 situations (15 points each).")
-
-    user_srt_answers = []
-    for i, item in enumerate(st.session_state.srt_qs):
-        st.markdown(f"**Situation {i+1}:** {item['situation']}")
-        ans = st.radio("Your Reaction:", item["options"], key=f"srt_{i}")
-        user_srt_answers.append(ans)
-        st.divider()
-
-    if st.button("Submit Reactions ➡️"):
-        for i, item in enumerate(st.session_state.srt_qs):
-            if user_srt_answers[i] == item["best"]:
-                st.session_state.score += 15
-            elif user_srt_answers[i] == item["mid"]:
-                st.session_state.score += 5
-        st.session_state.stage = "ppdt"
-        st.rerun()
-
-# ==========================================
-# STAGE 3: PPDT (Timed Observation Test)
-# ==========================================
-elif st.session_state.stage == "ppdt":
-    st.subheader("Stage 3: PPDT Observation Challenge")
-    st.write("Click the button below to view a scene for **5 seconds**. Memorize every detail! (10 points each)")
-
-    if "ppdt_seen" not in st.session_state:
-        st.session_state.ppdt_seen = False
-
-    scene_data = st.session_state.ppdt_q
-
-    if not st.session_state.ppdt_seen:
-        if st.button("👁️ Flash Scene (5 Seconds)"):
-            placeholder = st.empty()
-            placeholder.warning(scene_data["scene"])
-            time.sleep(5)
-            placeholder.empty()
-            st.session_state.ppdt_seen = True
-            st.rerun()
-    else:
-        st.success("Time's up! Answer from memory:")
-        ans1 = st.number_input(f"1. {scene_data['q1']}", min_value=0, max_value=15, step=1)
-        ans2 = st.text_input(f"2. {scene_data['q2']}")
-
-        if st.button("Submit Observation ➡️"):
-            if ans1 == scene_data["ans1"]:
-                st.session_state.score += 10
-            if scene_data["ans2"] in ans2.strip().lower():
-                st.session_state.score += 10
-            
-            st.session_state.stage = "wat"
-            st.rerun()
-
-# ==========================================
-# STAGE 4: WAT (3 Words)
-# ==========================================
-elif st.session_state.stage == "wat":
-    st.subheader("Stage 4: Word Association Test (WAT)")
-    st.write("Write a positive, action-oriented sentence for each of the 3 words below (10 points each):")
-
-    sentences = []
-    for i, word in enumerate(st.session_state.wat_words):
-        st.markdown(f"#### {i+1}. Word: **{word}**")
-        s = st.text_input(f"Sentence for {word}:", key=f"wat_{i}", placeholder="Write a positive thought...")
-        sentences.append(s)
-
-    if st.button("Finish SSB & View Results 🏆"):
-        negative_words = ["quit", "give up", "impossible", "useless", "afraid", "run away", "never"]
+        "situation": "While travelling on a train to your SSB center, you realize your wallet containing your ticket and money has been stolen. What do you do?",
+        "options": [
+            "Get off at the next station and return home.",
+            "Inform the TTE and Railway Police immediately, show your call-up letter/ID, and borrow a phone to inform family.",
+            "Hide in the washroom until your station arrives."
+        ],
+        "best": "Inform the TTE and Railway Police immediately, show your call-up letter/ID, and borrow a phone to inform family.",
+        "mid": "Get off at the next station and return home."
+    },
+    {
+        "situation": "During a group discussion in SSB, two candidates start shouting aggressively at each other and nobody else gets to speak.",
+        "options": [
+            "Shout even louder than them to make your point.",
+            "Stay silent the whole time so you look disciplined.",
+            "Wait for a brief pause, intervene politely with facts, and invite quiet members to share their views."
+        ],
+        "best": "Wait for a brief pause, intervene politely with facts, and invite quiet members to speak.",
+        "mid": "Stay silent the whole time so you look disciplined."
+    },
+    {
+        "situation": "You are organizing your school's Annual Day, and the chief guest's car breaks down 15 km away just 30 minutes before the event.",
+        "options": [
+            "Cancel the program and send students home.",
+            "Immediately arrange an alternate vehicle from school/staff to pick up the guest and adjust the initial schedule.",
+            "Keep the audience waiting silently for 2 hours."
+        ],
+        "best": "Immediately arrange an alternate vehicle from school/staff to pick up the guest and adjust the initial schedule.",
+        "mid": "Keep the audience waiting silently for 2 hours."
+    },
+    {
+        "situation": "You accidentally break an expensive laboratory microscope while cleaning up after class when nobody is watching.",
+        "options": [
+            "Hide it inside the cupboard and leave quietly.",
+            "Blame it on the previous batch of students.",
+            "Report the accident honestly to the lab teacher and offer to help fix or replace the damaged part."
+        ],
+        "best": "Report the accident honestly to the lab teacher and offer to help fix or replace the damaged part.",
+        "mid": "Hide it inside the cupboard and leave quietly."
+    },
+    {
+        "situation": "Heavy floods cut off electricity and mobile networks in your neighborhood, and an elderly neighbor needs urgent insulin kept cold.",
+        "options": [
+            "Tell them nothing can be done until power returns.",
+            "Collect ice from nearby shops/houses in an insulated flask and coordinate with local volunteers for medical help.",
+            "Wait for government rescue boats to arrive the next day."
+        ],
+        "best": "Collect ice from nearby shops/houses in an insulated flask and coordinate with local volunteers for medical help.",
+        "mid": "Wait for government rescue boats to arrive the next day."
+    },
+    {
+        "situation": "You find a sealed envelope containing ₹10,000 cash and an Aadhaar card lying near your school gate.",
+        "options": [
+            "Keep the cash and throw away the envelope.",
+            "Deposit it safely with the Principal/Police station and trace the owner using the Aadhaar address.",
+            "Leave it on the road so you don't get involved."
+        ],
+        "best": "Deposit it safely with the Principal/Police station and trace the owner using the Aadhaar address.",
+        "mid": "Leave it on the road so you don't get involved."
+    },
+    {
 
 
