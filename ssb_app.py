@@ -8,6 +8,155 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="expanded"
 )
+# --- ULTRA DEFENCE DECORATION PACK (FONTS, RADAR, TICKER & HUD CARDS) ---
+st.markdown("""
+    <style>
+    @import url('https://googleapis.com');
+
+    @keyframes jetFlyBy {
+        0% { transform: scale(1.0) translate(0px, 0px); }
+        50% { transform: scale(1.12) translate(-18px, -10px); }
+        100% { transform: scale(1.0) translate(0px, 0px); }
+    }
+
+    @keyframes radarSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes tickerScroll {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+
+    /* Animated Full-Screen Fighter Jet Layer */
+    .stApp::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background-image: linear-gradient(rgba(5, 14, 30, 0.28), rgba(10, 28, 60, 0.38)),
+                          url("https://getwallpapers.com");
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        animation: jetFlyBy 18s ease-in-out infinite;
+    }
+
+    .stApp { background: transparent !important; }
+
+    /* Main Cockpit HUD Panel */
+    .block-container {
+        background: linear-gradient(145deg, rgba(6, 17, 36, 0.82), rgba(11, 29, 58, 0.88));
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        padding: 2.2rem !important;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1.5px solid rgba(56, 189, 248, 0.55);
+        box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), inset 0 0 20px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Futuristic Cockpit Headings */
+    h1 {
+        font-family: 'Orbitron', sans-serif !important;
+        color: #38bdf8 !important;
+        text-shadow: 0px 0px 15px rgba(56, 189, 248, 0.75);
+        letter-spacing: 1.5px;
+    }
+    h2, h3 {
+        font-family: 'Orbitron', sans-serif !important;
+        color: #e2e8f0 !important;
+        letter-spacing: 0.8px;
+    }
+
+    /* Military Briefing Font for All Text */
+    p, li, label, .stRadio label, .stTextInput label, .stNumberInput label {
+        font-family: 'Rajdhani', sans-serif !important;
+        color: #f8fafc !important;
+        font-size: 1.15rem !important;
+    }
+
+    /* Scrolling Defence Motto Ticker */
+    .ticker-wrap {
+        width: 100%;
+        overflow: hidden;
+        background: rgba(2, 132, 199, 0.25);
+        border-top: 1px solid #38bdf8;
+        border-bottom: 1px solid #38bdf8;
+        padding: 6px 0;
+        margin-bottom: 14px;
+        border-radius: 4px;
+    }
+    .ticker-text {
+        display: inline-block;
+        white-space: nowrap;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.85rem;
+        color: #7dd3fc;
+        letter-spacing: 2px;
+        animation: tickerScroll 22s linear infinite;
+    }
+
+    /* Spinning ATC Radar Widget */
+    .radar-box {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 2px solid #38bdf8;
+        background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, rgba(4,16,36,0.9) 70%);
+        position: relative;
+        margin: 10px auto;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+    .radar-sweep {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 50%; height: 2px;
+        background: linear-gradient(90deg, #38bdf8, transparent);
+        transform-origin: 0% 0%;
+        animation: radarSpin 3s linear infinite;
+    }
+
+    /* IAF Squadron Buttons */
+    .stButton > button {
+        font-family: 'Orbitron', sans-serif !important;
+        background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+        color: #041024;
+        font-weight: 800;
+        border-radius: 8px;
+        border: 2px solid #f1f5f9;
+        padding: 0.6rem 1.4rem;
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+        transition: all 0.25s ease;
+    }
+    .stButton > button:hover {
+        background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #071326;
+        transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Jet-Black PPDT Scene Box */
+    [data-testid="stAlert"] {
+        background-color: #fef3c7 !important;
+        border: 2px solid #f59e0b !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stAlert"] p, [data-testid="stAlert"] strong {
+        color: #000000 !important;
+        font-weight: 700 !important;
+        font-size: 1.15rem !important;
+    }
+    </style>
+
+    <div class="ticker-wrap">
+        <div class="ticker-text">
+            ✈️ SAINIK SCHOOL AMBIKAPUR 
+               _CHARAIVETI-CHARAIVETI_
+        </div>
+    </div>
+""", unsafe_allow_html=True)
 
 # --- CINEMATIC MOVING JET + IAF TACTICAL HUD STYLING ---
 st.markdown("""
