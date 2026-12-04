@@ -860,31 +860,111 @@ elif st.session_state.stage == "result":
         st.rerun()
 
 # ==========================================
-# STAGE 5: FINAL SCORECARD
-#      !!!Sainik school Ambikapur!!!
+# STAGE 5: OFFICIAL SSB BOARD RESULT & CERTIFICATE
 # ==========================================
 elif st.session_state.stage == "result":
-    st.balloons()
-    st.subheader(f"📋 Final Board Result: Cadet {st.session_state.name}")
-    
     total = st.session_state.score
-    st.metric(label="Total SSB Score", value=f"{total} / 450")
+    max_score = 900  # 200 (OIR) + 300 (SRT) + 200 (PPDT) + 200 (WAT)
+    pct = round((total / max_score) * 100, 1)
 
-    if total >= 340:
-        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs) across all 40 questions. Chest Number 1!")
-    elif total >= 225:
-        st.warning("⚠️ **CONFERENCE OUT.** Very close! Brush up on your observation and quick reasoning.")
+    if total >= 675:
+        st.balloons()
+        verdict = "RECOMMENDED (+)"
+        badge_color = "#22c55e"
+        border_color = "#4ade80"
+        title_msg = "PLUS (+) SIGN AWARDED — FIT FOR COMMISSION"
+        remarks = f"Outstanding demonstration of Officer Like Qualities (OLQs) across all 80 tests! {st.session_state.name} of {st.session_state.house} has brought immense pride to Sainik School Ambikapur."
+    elif total >= 450:
+        verdict = "CONFERENCE OUT"
+        badge_color = "#f59e0b"
+        border_color = "#fbbf24"
+        title_msg = "BORDERLINE PERFORMANCE — HIGH POTENTIAL"
+        remarks = f"Commendable effort across 80 questions! Sharpen your rapid observation and decisive planning to convert your next attempt into a Plus (+)."
     else:
-        st.error("❌ **SCREENED OUT.** Keep practicing daily and try again, Cadet!")
+        verdict = "SCREENED OUT"
+        badge_color = "#ef4444"
+        border_color = "#f87171"
+        title_msg = "NEEDS FURTHER PRACTICE"
+        remarks = f"Every future officer starts with persistence. Keep practicing daily reasoning, quick reactions, and positive thinking!"
 
-    if st.button("🔄 Restart Simulation"):
+    # --- OFFICIAL BOARD MERIT CERTIFICATE CARD ---
+    st.markdown(f"""
+        <div style="
+            background: linear-gradient(145deg, rgba(6, 18, 38, 0.92), rgba(13, 35, 70, 0.95));
+            border: 3px solid {border_color};
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+            margin-bottom: 20px;
+        ">
+            <p style="color: #38bdf8; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 4px;">
+                🇮🇳 SERVICES SELECTION BOARD • ASSESSMENT DOSSIER 🇮🇳
+            </p>
+            <h2 style="color: #ffffff !important; margin-top: 0; margin-bottom: 6px; font-size: 1.8rem;">
+                SAINIK SCHOOL AMBIKAPUR
+            </h2>
+            <p style="color: #cbd5e1; font-style: italic; margin-bottom: 18px;">
+                "Duty, Honour, Country — Touch the Sky with Glory"
+            </p>
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 15px 0;">
+            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 2px;">CANDIDATE NAME & HOUSE</p>
+            <h3 style="color: #38bdf8 !important; font-size: 1.5rem; margin-top: 0;">
+                {st.session_state.name.upper()} • {st.session_state.house.upper()}
+            </h3>
+            <div style="
+                display: inline-block;
+                background-color: {badge_color};
+                color: #041024;
+                font-weight: 900;
+                font-size: 1.35rem;
+                padding: 10px 28px;
+                border-radius: 50px;
+                margin: 14px 0;
+                letter-spacing: 1.5px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            ">
+                {verdict}
+            </div>
+            <p style="color: #e2e8f0; font-weight: bold; letter-spacing: 1px; margin-top: 6px;">
+                {title_msg}
+            </p>
+            <p style="color: #cbd5e1; font-size: 1.02rem; max-width: 600px; margin: 12px auto 0 auto;">
+                {remarks}
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # --- METRIC CARDS ---
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Final Board Score", f"{total} / {max_score}")
+    m2.metric("OLQ Rating", f"{pct}%")
+    m3.metric("Tests Cleared", "80 / 80")
+
+    st.divider()
+
+    # --- PSYCHOLOGICAL & OLQ FACTOR BREAKDOWN ---
+    st.subheader("📊 Officer Like Qualities (OLQ) Profile")
+    c1, c2 = st.columns(2)
+    with c1:
+        st.write("**🧠 Factor I: Planning & Organizing**")
+        st.progress(min(1.0, (pct / 100) + 0.05))
+        st.write("**🤝 Factor II: Social Adjustment**")
+        st.progress(min(1.0, (pct / 100)))
+    with c2:
+        st.write("**⚡ Factor III: Social Effectiveness**")
+        st.progress(min(1.0, max(0.1, (pct / 100) - 0.03)))
+        st.write("**🔥 Factor IV: Dynamic (Courage & Stamina)**")
+        st.progress(min(1.0, (pct / 100) + 0.04))
+
+    st.divider()
+
+    # --- RESTART BUTTON (RESETS ALL 10 PPDT SCENES) ---
+    if st.button("🔄 Report Again for New SSB Attempt"):
         st.session_state.stage = "welcome"
         st.session_state.score = 0
-        st.session_state.ppdt_seen_1 = False
-        st.session_state.ppdt_seen_2 = False
-        st.session_state.ppdt_seen_3 = False
-        st.session_state.ppdt_seen_4 = False
-        st.session_state.ppdt_seen_5 = False
+        for i in range(1, 11):
+            st.session_state[f"ppdt_seen_{i}"] = False
         st.rerun()
 
 
