@@ -758,16 +758,7 @@ elif st.session_state.stage == "ppdt":
         st.session_state.ppdt_seen_5):
         
         if st.button("Submit All 10 Observations ➡️"):
-            if q11 == 7: st.session_state.score += 10
-            if "blue" in q12.strip().lower(): st.session_state.score += 10
-            if q13 == 8: st.session_state.score += 10
-            if "yellow" in q14.strip().lower(): st.session_state.score += 10
-            if q15 == 4: st.session_state.score += 10
-            if "orange" in q16.strip().lower(): st.session_state.score += 10
-            if q17 == 9: st.session_state.score += 10
-            if "steel" in q18.strip().lower(): st.session_state.score += 10
-            if q19 == 3: st.session_state.score += 10
-            if "binocular" in q20.strip().lower(): st.session_state.score += 10
+            
             if q1 == 3: st.session_state.score += 10
             if "red" in q2.strip().lower(): st.session_state.score += 10
             if q3 == 4: st.session_state.score += 10
@@ -778,6 +769,16 @@ elif st.session_state.stage == "ppdt":
             if "green" in q8.strip().lower(): st.session_state.score += 10
             if q9 == 6: st.session_state.score += 10
             if "white" in q10.strip().lower(): st.session_state.score += 10
+            if q11 == 7: st.session_state.score += 10
+            if "blue" in q12.strip().lower(): st.session_state.score += 10
+            if q13 == 8: st.session_state.score += 10
+            if "yellow" in q14.strip().lower(): st.session_state.score += 10
+            if q15 == 4: st.session_state.score += 10
+            if "orange" in q16.strip().lower(): st.session_state.score += 10
+            if q17 == 9: st.session_state.score += 10
+            if "steel" in q18.strip().lower(): st.session_state.score += 10
+            if q19 == 3: st.session_state.score += 10
+            if "binocular" in q20.strip().lower(): st.session_state.score += 10
             
             st.session_state.stage = "wat"
             st.rerun()
