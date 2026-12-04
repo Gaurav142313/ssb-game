@@ -457,7 +457,7 @@ elif st.session_state.stage == "ppdt":
     st.write("Click each button below to view a scene for **4 seconds**. Memorize every detail! (10 points each)")
 
     # Track which scenes have been flashed
-    for i in range(1, 6):
+    for i in range(1, 11):
         if f"ppdt_seen_{i}" not in st.session_state:
             st.session_state[f"ppdt_seen_{i}"] = False
 
@@ -540,6 +540,79 @@ elif st.session_state.stage == "ppdt":
         q9 = st.number_input("9. How many firefighters were in Scene 5?", min_value=0, max_value=20, step=1)
         q10 = st.text_input("10. What color was the dog?")
     st.divider()
+    st.markdown("### Scene 6")
+    if not st.session_state.ppdt_seen_6:
+        if st.button("👁️ Flash Scene 6 (4 Seconds)"):
+            p6 = st.empty()
+            p6.warning("📸 **SCENE 6:** 7 fishermen pulling a heavy blue boat ashore before an approaching cyclone at dawn.")
+            time.sleep(4)
+            p6.empty()
+            st.session_state.ppdt_seen_6 = True
+            st.rerun()
+    else:
+        st.success("Scene 6 Time's up! Answer from memory:")
+        q11 = st.number_input("11. How many fishermen were pulling the boat?", min_value=0, max_value=20, step=1)
+        q12 = st.text_input("12. What color was the boat?")
+    st.divider()
+
+    st.markdown("### Scene 7")
+    if not st.session_state.ppdt_seen_7:
+        if st.button("👁️ Flash Scene 7 (4 Seconds)"):
+            p7 = st.empty()
+            p7.warning("📸 **SCENE 7:** 2 doctors examining 8 school children inside a yellow mobile medical van in a remote village.")
+            time.sleep(4)
+            p7.empty()
+            st.session_state.ppdt_seen_7 = True
+            st.rerun()
+    else:
+        st.success("Scene 7 Time's up! Answer from memory:")
+        q13 = st.number_input("13. How many children were being examined?", min_value=0, max_value=20, step=1)
+        q14 = st.text_input("14. What color was the medical van?")
+    st.divider()
+
+    st.markdown("### Scene 8")
+    if not st.session_state.ppdt_seen_8:
+        if st.button("👁️ Flash Scene 8 (4 Seconds)"):
+            p8 = st.empty()
+            p8.warning("📸 **SCENE 8:** 4 mountaineers pitching 2 orange tents on a snowy ridge while 1 helicopter flies overhead.")
+            time.sleep(4)
+            p8.empty()
+            st.session_state.ppdt_seen_8 = True
+            st.rerun()
+    else:
+        st.success("Scene 8 Time's up! Answer from memory:")
+        q15 = st.number_input("15. How many mountaineers were in Scene 8?", min_value=0, max_value=20, step=1)
+        q16 = st.text_input("16. What color were the tents?")
+    st.divider()
+
+    st.markdown("### Scene 9")
+    if not st.session_state.ppdt_seen_9:
+        if st.button("👁️ Flash Scene 9 (4 Seconds)"):
+            p9 = st.empty()
+            p9.warning("📸 **SCENE 9:** 9 Sainik School cadets cleaning a stone monument while 1 teacher distributes steel water bottles.")
+            time.sleep(4)
+            p9.empty()
+            st.session_state.ppdt_seen_9 = True
+            st.rerun()
+    else:
+        st.success("Scene 9 Time's up! Answer from memory:")
+        q17 = st.number_input("17. How many cadets were cleaning the monument?", min_value=0, max_value=20, step=1)
+        q18 = st.text_input("18. What material were the water bottles made of?")
+    st.divider()
+
+    st.markdown("### Scene 10")
+    if not st.session_state.ppdt_seen_10:
+        if st.button("👁️ Flash Scene 10 (4 Seconds)"):
+            p10 = st.empty()
+            p10.warning("📸 **SCENE 10:** 3 engineers inspecting a cracked concrete dam wall with binoculars during a sunny morning.")
+            time.sleep(4)
+            p10.empty()
+            st.session_state.ppdt_seen_10 = True
+            st.rerun()
+    else:
+        st.success("Scene 10 Time's up! Answer from memory:")
+        q19 = st.number_input("19. How many engineers were inspecting the dam?", min_value=0, max_value=20, step=1)
+        q20 = st.text_input("20. What instrument were they using to inspect the wall?")
 
     # Submit button appears once all 5 scenes are viewed
     if (st.session_state.ppdt_seen_1 and st.session_state.ppdt_seen_2 and 
@@ -547,6 +620,16 @@ elif st.session_state.stage == "ppdt":
         st.session_state.ppdt_seen_5):
         
         if st.button("Submit All 10 Observations ➡️"):
+            if q11 == 7: st.session_state.score += 10
+            if "blue" in q12.strip().lower(): st.session_state.score += 10
+            if q13 == 8: st.session_state.score += 10
+            if "yellow" in q14.strip().lower(): st.session_state.score += 10
+            if q15 == 4: st.session_state.score += 10
+            if "orange" in q16.strip().lower(): st.session_state.score += 10
+            if q17 == 9: st.session_state.score += 10
+            if "steel" in q18.strip().lower(): st.session_state.score += 10
+            if q19 == 3: st.session_state.score += 10
+            if "binocular" in q20.strip().lower(): st.session_state.score += 10
             if q1 == 3: st.session_state.score += 10
             if "red" in q2.strip().lower(): st.session_state.score += 10
             if q3 == 4: st.session_state.score += 10
