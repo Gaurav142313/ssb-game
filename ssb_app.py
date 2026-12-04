@@ -3,19 +3,19 @@ import time
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
-# --- FIGHTER JET BACKGROUND + IAF NAVY BLUE & SKY BLUE THEME ---
+# --- FULL HD 1920x1080 FIGHTER JET BACKGROUND + IAF THEME ---
 st.markdown("""
     <style>
-    /* Bright, clearly visible fighter jet background */
+    /* Crystal-clear 1920x1080 HD Fighter Jet Background */
     .stApp {
         background-image: linear-gradient(rgba(7, 19, 38, 0.25), rgba(13, 37, 76, 0.35)),
-                          url("https://th.bing.com/th/id/OIP.NxCBCuFY53y7g3sxWs73ewHaEK?w=243&h=180&c=7&r=0&o=7&pid=1.7&rm=3");
+                          url("https://getwallpapers.com");
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
     }
 
-    /* Sleek translucent glass panel so text stays crystal clear over the snow & jet */
+    /* Translucent dark glass box behind questions so photo shines brightly around it */
     .block-container {
         background-color: rgba(7, 19, 38, 0.68);
         backdrop-filter: blur(5px);
@@ -59,7 +59,6 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
-
 # Initialize memory (Session State) so Streamlit remembers your score and progress
 if "stage" not in st.session_state:
     st.session_state.stage = "welcome"
