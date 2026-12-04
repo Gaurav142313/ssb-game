@@ -995,7 +995,7 @@ BOARD PRESIDENT REMARKS:
 KEY STRENGTH : {strength}
 FOCUS AREA   : {focus_area}
 ============================================================
-         "Duty, Honour, Country — Touch the Sky with Glory"
+         "CHARAIVETI-CHARAIVETI"
 ============================================================
 """
 
