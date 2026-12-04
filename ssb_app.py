@@ -146,7 +146,7 @@ if "score" not in st.session_state:
 if "name" not in st.session_state:
     st.session_state.name = "Cadet"
 if "house" not in st.session_state:
-    st.session_state.house = "Subroto House"
+    st.session_state.house = "Manekshaw House"
 
 # --- SIDEBAR: CADET DOSSIER & PROGRESS ---
 with st.sidebar:
@@ -907,7 +907,7 @@ elif st.session_state.stage == "result":
                 SAINIK SCHOOL AMBIKAPUR
             </h2>
             <p style="color: #cbd5e1; font-style: italic; margin-bottom: 14px;">
-                "Duty, Honour, Country — Touch the Sky with Glory"
+                "_"CHARAIVETI-CHARAIVETI"_"
             </p>
             <hr style="border-color: rgba(255,255,255,0.2); margin: 14px 0;">
             <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 2px;">CANDIDATE NAME • HOUSE • DESIGNATION</p>
