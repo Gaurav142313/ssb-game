@@ -151,8 +151,28 @@ elif st.session_state.stage == "oir":
         "Q10: In a row of 40 cadets, Rohan is 11th from the left. What is his position from the right?",
         ["29th", "30th", "31st", "28th"]
     )
+    q11 = st.radio("Q11: Complete the letter series: Z, X, U, Q, L, ?", ["F", "G", "H", "E"])
+    q12 = st.radio("Q12: A father is 3 times as old as his son. After 12 years, he will be twice as old. What is the son's present age?", ["10", "12", "14", "16"])
+    q13 = st.radio("Q13: Which number replaces the question mark: 4, 9, 25, 49, 121, ?", ["144", "169", "196", "225"])
+    q14 = st.radio("Q14: A train 150m long is running at 54 km/hr. How many seconds will it take to pass a standing pole?", ["8 seconds", "10 seconds", "12 seconds", "15 seconds"])
+    q15 = st.radio("Q15: If 'BRAVE' is coded as 'CSBWF', how is 'PILOT' coded?", ["QJMPU", "QJMPT", "QILPU", "RKNQV"])
+    q16 = st.radio("Q16: If 'Water' is called 'Food', 'Food' is called 'Tree', 'Tree' is called 'Sky', where do fruits grow?", ["Food", "Tree", "Sky", "Water"])
+    q17 = st.radio("Q17: Find the missing term: 1, 4, 27, 16, 125, 36, ?", ["49", "216", "343", "512"])
+    q18 = st.radio("Q18: A man walks 5 km South, turns left and walks 3 km, then turns left again and walks 5 km. How far is he from his starting point?", ["3 km", "5 km", "8 km", "13 km"])
+    q19 = st.radio("Q19: Which of the following is the highest gallantry award in peacetime in India?", ["Param Vir Chakra", "Ashoka Chakra", "Kirti Chakra", "Vir Chakra"])
+    q20 = st.radio("Q20: If 15th August 2024 was a Thursday, what day of the week was 15th August 2025?", ["Thursday", "Friday", "Saturday", "Sunday"])
 
     if st.button("Submit OIR Test ➡️"):
+        if q11 == "F": st.session_state.score += 10
+        if q12 == "12": st.session_state.score += 10
+        if q13 == "169": st.session_state.score += 10
+        if q14 == "10 seconds": st.session_state.score += 10
+        if q15 == "QJMPU": st.session_state.score += 10
+        if q16 == "Sky": st.session_state.score += 10
+        if q17 == "343": st.session_state.score += 10
+        if q18 == "3 km": st.session_state.score += 10
+        if q19 == "Ashoka Chakra": st.session_state.score += 10
+        if q20 == "Friday": st.session_state.score += 10
         if q1 == "42":
             st.session_state.score += 10
         if q2.strip().lower() == "west":
