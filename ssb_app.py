@@ -3,68 +3,52 @@ import time
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
-# --- INDIAN AIR FORCE (IAF) THEME & STYLING ---
-st.markdown("""
+# --- CUSTOM BACKGROUND IMAGE + IAF NAVY BLUE THEME ---
+bg_image = "data:image/webp;base64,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"
+
+st.markdown(f"""
     <style>
-    /* Main Page Background: Deep IAF Navy Blue Gradient */
-    .stApp {
-        background: linear-gradient(135deg, #071326 0%, #0d254c 50%, #050d1a 100%);
+    /* Background Image with Dark IAF Navy Tint so text is super clear */
+    .stApp {{
+        background-image: linear-gradient(rgba(7, 19, 38, 0.78), rgba(13, 37, 76, 0.85)),
+                          url("{bg_image}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
         color: #e8eef5;
-    }
+    }}
 
     /* Headings in Sky Blue & Metallic Silver */
-    h1 {
+    h1 {{
         color: #38bdf8 !important;
-        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.4);
+        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.5);
         font-family: 'Trebuchet MS', sans-serif;
-        letter-spacing: 1px;
-    }
-    h2, h3 {
+    }}
+    h2, h3 {{
         color: #cbd5e1 !important;
-        font-family: 'Trebuchet MS', sans-serif;
-    }
+    }}
 
-    /* Buttons styled like IAF Squadron Badges (Sky Blue & Silver) */
-    .stButton > button {
+    /* Buttons styled like IAF Squadron Badges */
+    .stButton > button {{
         background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
         color: #041024;
         font-weight: bold;
         border-radius: 8px;
         border: 2px solid #e2e8f0;
         padding: 0.55rem 1.3rem;
-        box-shadow: 0px 4px 12px rgba(2, 132, 199, 0.4);
         transition: 0.3s;
-    }
-    .stButton > button:hover {
+    }}
+    .stButton > button:hover {{
         background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 100%);
         color: #071326;
-        border-color: #38bdf8;
         transform: scale(1.03);
-    }
+    }}
 
-    /* Input Boxes & Text Visibility */
-    .stTextInput > div > div > input, .stNumberInput > div > div > input {
-        background-color: #0f294a !important;
-        color: #ffffff !important;
-        border: 1px solid #38bdf8 !important;
-        border-radius: 6px;
-    }
-
-    /* Radio Buttons & Labels in Crisp Silver-White */
-    .stRadio label, .stTextInput label, .stNumberInput label, p, li {
-        color: #e2e8f0 !important;
+    /* Crisp White/Silver Text Visibility */
+    .stRadio label, .stTextInput label, .stNumberInput label, p, li {{
+        color: #f1f5f9 !important;
         font-size: 1.05rem;
-    }
-
-    /* Progress Bar in Sky Blue */
-    .stProgress > div > div > div > div {
-        background-color: #38bdf8;
-    }
-
-    /* Dividers in Metallic Silver */
-    hr {
-        border-color: rgba(203, 213, 225, 0.25);
-    }
+    }}
     </style>
 """, unsafe_allow_html=True)
 
