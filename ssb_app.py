@@ -100,7 +100,7 @@ st.divider()
 # STAGE 0: WELCOME & SSB INTRODUCTION PAGE
 # ==========================================
 if st.session_state.stage == "welcome":
-    st.subheader("🇮🇳 Welcome to the Services Selection Board (SSB) Portal")
+    st.subheader(" Welcome to the Services Selection Board (SSB) Portal")
     
     st.markdown("""
     ### 📖 What is SSB?
@@ -151,14 +151,6 @@ if st.session_state.stage == "welcome":
     st.subheader("Welcome to the Services Selection Board")
     name_input = st.text_input("Enter your name, Cadet:", placeholder="e.g., Aarav")
     
-    if st.button("Start 5-Day SSB Journey 🚀"):
-        if name_input.strip():
-            st.session_state.name = name_input.strip()
-            st.session_state.stage = "oir"
-            st.rerun()
-        else:
-            st.warning("Please enter your name before reporting to the board!")
-
 # ==========================================
 # STAGE 1: OIR TEST (Reasoning)
 #      !!!Sainik school Ambikapur!!!
