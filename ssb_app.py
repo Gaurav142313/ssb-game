@@ -148,9 +148,6 @@ if st.session_state.stage == "welcome":
             st.rerun()
         else:
             st.warning("Please enter your name before reporting to the board!")
-    st.subheader("Welcome to the Services Selection Board")
-    name_input = st.text_input("Enter your name, Cadet:", placeholder="e.g., Aarav")
-    
 # ==========================================
 # STAGE 1: OIR TEST (Reasoning)
 #      !!!Sainik school Ambikapur!!!
