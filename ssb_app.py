@@ -297,6 +297,85 @@ elif st.session_state.stage == "srt":
             "Cycle past quickly without stopping."
         ]
     )
+    st.divider()
+    st.write("**Situation 11:** You are organizing your school's Annual Day, and the chief guest's car breaks down 15 km away just 30 minutes before the event. What do you do?")
+    s11 = st.radio("Choose the best officer-like reaction (11):", [
+        "Cancel the program and send students home.",
+        "Immediately arrange an alternate vehicle from school/staff to pick up the guest and adjust the initial schedule.",
+        "Keep the audience waiting silently for 2 hours."
+    ])
+    st.divider()
+
+    st.write("**Situation 12:** Heavy floods cut off electricity and mobile networks in your neighborhood, and an elderly neighbor needs urgent insulin kept cold. What do you do?")
+    s12 = st.radio("Choose the best officer-like reaction (12):", [
+        "Tell them nothing can be done until power returns.",
+        "Collect ice from nearby shops/houses in an insulated flask and coordinate with local volunteers for medical help.",
+        "Wait for government rescue boats to arrive the next day."
+    ])
+    st.divider()
+
+    st.write("**Situation 13:** Your project partner falls seriously ill two days before the inter-school science exhibition where you both have to present. What do you do?")
+    s13 = st.radio("Choose the best officer-like reaction (13):", [
+        "Withdraw your team's entry from the competition.",
+        "Take charge of his portion of the presentation as well, rehearse thoroughly, and represent the school confidently.",
+        "Ask the judges to postpone the entire competition."
+    ])
+    st.divider()
+
+    st.write("**Situation 14:** While swimming in a lake with friends, one of them gets a severe leg cramp in deep water and starts panicking. What do you do?")
+    s14 = st.radio("Choose the best officer-like reaction (14):", [
+        "Swim away fast to call villagers from the market.",
+        "Throw a floating object/rope or approach carefully from behind to tow him safely to shore, then give first aid.",
+        "Jump straight in front of him so he can grab onto your neck."
+    ])
+    st.divider()
+
+    st.write("**Situation 15:** You are House Captain in your hostel, and a heated argument breaks out between two junior cadets over sports equipment late at night. What do you do?")
+    s15 = st.radio("Choose the best officer-like reaction (15):", [
+        "Punish the entire hostel dormitory.",
+        "Separate both cadets calmly, listen to both sides fairly, resolve the issue, and counsel them on brotherhood.",
+        "Ignore them and go back to sleep."
+    ])
+    st.divider()
+
+    st.write("**Situation 16:** While hiking in a forest area, you spot a small unattended campfire starting to spread into dry leaves. What do you do?")
+    s16 = st.radio("Choose the best officer-like reaction (16):", [
+        "Walk away quickly before anyone blames you.",
+        "Smother the flames immediately using sand, mud, and water, ensure no embers remain, and inform forest guards.",
+        "Take a selfie near the fire."
+    ])
+    st.divider()
+
+    st.write("**Situation 17:** During a cross-country race, you are in 2nd place when the runner ahead of you trips and sprains his ankle badly. What do you do?")
+    s17 = st.radio("Choose the best officer-like reaction (17):", [
+        "Run past him happily to claim 1st place.",
+        "Stop to help him off the track to safety, call the medical marshals, and then resume your race.",
+        "Quit the race completely."
+    ])
+    st.divider()
+
+    st.write("**Situation 18:** You receive extra ₹500 change by mistake from a busy shopkeeper near the railway station. What do you do?")
+    s18 = st.radio("Choose the best officer-like reaction (18):", [
+        "Keep the extra money since it was his mistake.",
+        "Return the extra ₹500 immediately to the shopkeeper with a polite smile.",
+        "Buy snacks for your friends with the extra cash."
+    ])
+    st.divider()
+
+    st.write("**Situation 19:** Your school bus gets a flat tire on a lonely highway while returning from an NCC camp, and the driver looks stressed. What do you do?")
+    s19 = st.radio("Choose the best officer-like reaction (19):", [
+        "Complain loudly about the bus condition.",
+        "Keep fellow cadets calm inside the bus, place a warning triangle behind the bus, and assist the driver in changing the wheel.",
+        "Start walking alone on the highway."
+    ])
+    st.divider()
+
+    st.write("**Situation 20:** Two days before your NDA written exam, you get a mild fever and headache. What do you do?")
+    s20 = st.radio("Choose the best officer-like reaction (20):", [
+        "Skip the exam and wait for next year's attempt.",
+        "Consult a doctor immediately, take proper rest and medication, revise key notes lightly, and appear confidently for the exam.",
+        "Study all night without sleeping to make up for lost time."
+    ])
     if st.button("Submit All 10 Reactions ➡️"):
         # Situation 1
         if "help him up" in s1: st.session_state.score += 15
@@ -337,6 +416,35 @@ elif st.session_state.stage == "srt":
         # Situation 10
         if "Warn approaching" in s10: st.session_state.score += 15
         elif "Cycle past" in s10: st.session_state.score += 5
+
+        if "Immediately arrange" in s11: st.session_state.score += 15
+        elif "Keep the audience" in s11: st.session_state.score += 5
+
+        if "Collect ice" in s12: st.session_state.score += 15
+        elif "Wait for government" in s12: st.session_state.score += 5
+
+        if "Take charge" in s13: st.session_state.score += 15
+        elif "Ask the judges" in s13: st.session_state.score += 5
+
+        if "Throw a floating" in s14: st.session_state.score += 15
+        elif "Swim away" in s14: st.session_state.score += 5
+
+        if "Separate both" in s15: st.session_state.score += 15
+        elif "Punish the entire" in s15: st.session_state.score += 5
+
+        if "Smother the flames" in s16: st.session_state.score += 15
+        elif "Walk away" in s16: st.session_state.score += 5
+
+        if "Stop to help" in s17: st.session_state.score += 15
+        elif "Quit the race" in s17: st.session_state.score += 5
+
+        if "Return the extra" in s18: st.session_state.score += 15
+
+        if "Keep fellow cadets" in s19: st.session_state.score += 15
+        elif "Start walking" in s19: st.session_state.score += 5
+
+        if "Consult a doctor" in s20: st.session_state.score += 15
+        elif "Study all night" in s20: st.session_state.score += 5
             
         st.session_state.stage = "ppdt"
         st.rerun()
