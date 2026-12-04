@@ -752,13 +752,14 @@ elif st.session_state.stage == "ppdt":
         q19 = st.number_input("19. How many engineers were inspecting the dam?", min_value=0, max_value=20, step=1)
         q20 = st.text_input("20. What instrument were they using to inspect the wall?")
 
-    # Submit button appears once all 5 scenes are viewed
+    # Submit button appears once all 10 scenes are viewed
     if (st.session_state.ppdt_seen_1 and st.session_state.ppdt_seen_2 and 
         st.session_state.ppdt_seen_3 and st.session_state.ppdt_seen_4 and 
-        st.session_state.ppdt_seen_5):
+        st.session_state.ppdt_seen_5 and st.session_state.ppdt_seen_6 and 
+        st.session_state.ppdt_seen_7 and st.session_state.ppdt_seen_8 and 
+        st.session_state.ppdt_seen_9 and st.session_state.ppdt_seen_10):
         
-        if st.button("Submit All 10 Observations ➡️"):
-            
+        if st.button("Submit All 20 Observations ➡️"):
             if q1 == 3: st.session_state.score += 10
             if "red" in q2.strip().lower(): st.session_state.score += 10
             if q3 == 4: st.session_state.score += 10
