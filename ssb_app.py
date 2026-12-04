@@ -96,7 +96,58 @@ st.divider()
 # STAGE 0: WELCOME SCREEN
 #      !!!Sainik school Ambikapur!!!
 # ==========================================
+# ==========================================
+# STAGE 0: WELCOME & SSB INTRODUCTION PAGE
+# ==========================================
 if st.session_state.stage == "welcome":
+    st.subheader("🇮🇳 Welcome to the Services Selection Board (SSB) Portal")
+    
+    st.markdown("""
+    ### 📖 What is SSB?
+    The **Services Selection Board (SSB)** is a **5-day personality and intelligence assessment** conducted by the Indian Armed Forces (Army, Navy, and Air Force) to select future officers for **NDA, CDS, TES, and AFCAT**. 
+    
+    Unlike ordinary school exams, SSB does not look for bookish rote learning—it tests your **15 Officer Like Qualities (OLQs)** across three psychological techniques (**Manasa, Vacha, Karmana** — *Thought, Speech, and Action*).
+    """)
+
+    st.divider()
+    st.markdown("### 🗓️ Overview of the 5-Day SSB Journey")
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown("""
+        * **Day 1 (Screening Test):**
+          * **OIR Test:** Verbal & Non-Verbal Reasoning.
+          * **PPDT:** Picture Perception & Discussion Test (30-second observation + story writing).
+        * **Day 2 (Psychology Tests):**
+          * **TAT / WAT / SRT / SD:** Subconscious reactions under strict time pressure.
+        """)
+    with col2:
+        st.markdown("""
+        * **Day 3 & 4 (GTO Ground Tasks):**
+          * Group Discussions, GPE, Progressive Group Tasks (PGT), Lecturette & Individual Obstacles.
+        * **Day 5 (Personal Interview & Conference):**
+          * One-on-one interview with the IO followed by the final Board Conference.
+        """)
+
+    st.divider()
+    st.markdown("### 🎯 How This Simulator Works (Sainik School Ambikapur Edition)")
+    st.info("""
+    * **Stage 1 — OIR Test:** Solve logical & numerical puzzles rapidly.
+    * **Stage 2 — SRT:** Pick the most practical, socially responsible officer action.
+    * **Stage 3 — PPDT Challenge:** Observe each flashed scene for **4 seconds** and answer from memory.
+    * **Stage 4 — WAT:** Write positive, courageous sentences showing leadership and determination.
+    """)
+
+    st.divider()
+    name_input = st.text_input("Enter your Name & School Number, Cadet:", placeholder="e.g., Cadet Aarav (4512)")
+    
+    if st.button("Report to Selection Board & Begin 🚀"):
+        if name_input.strip():
+            st.session_state.name = name_input.strip()
+            st.session_state.stage = "oir"
+            st.rerun()
+        else:
+            st.warning("Please enter your name before reporting to the board!")
     st.subheader("Welcome to the Services Selection Board")
     name_input = st.text_input("Enter your name, Cadet:", placeholder="e.g., Aarav")
     
