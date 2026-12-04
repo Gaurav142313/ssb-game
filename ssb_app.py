@@ -3,40 +3,28 @@ import time
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
-# --- FULL HD 1920x1080 FIGHTER JET BACKGROUND + IAF THEME ---
+# --- INDIAN AIR FORCE (IAF) THEME & STYLING ---
 st.markdown("""
     <style>
-    /* Crystal-clear 1920x1080 HD Fighter Jet Background */
+    /* Main Page Background: Deep IAF Navy Blue Gradient */
     .stApp {
-        background-image: linear-gradient(rgba(7, 19, 38, 0.25), rgba(13, 37, 76, 0.35)),
-                          url("https://getwallpapers.com");
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-    }
-
-    /* Translucent dark glass box behind questions so photo shines brightly around it */
-    .block-container {
-        background-color: rgba(7, 19, 38, 0.68);
-        backdrop-filter: blur(5px);
-        border-radius: 16px;
-        padding: 2rem !important;
-        margin-top: 2rem;
-        margin-bottom: 2rem;
-        border: 1px solid rgba(56, 189, 248, 0.4);
+        background: linear-gradient(135deg, #071326 0%, #0d254c 50%, #050d1a 100%);
+        color: #e8eef5;
     }
 
     /* Headings in Sky Blue & Metallic Silver */
     h1 {
         color: #38bdf8 !important;
-        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.6);
+        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.4);
         font-family: 'Trebuchet MS', sans-serif;
+        letter-spacing: 1px;
     }
     h2, h3 {
-        color: #e2e8f0 !important;
+        color: #cbd5e1 !important;
+        font-family: 'Trebuchet MS', sans-serif;
     }
 
-    /* IAF Squadron Buttons */
+    /* Buttons styled like IAF Squadron Badges (Sky Blue & Silver) */
     .stButton > button {
         background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
         color: #041024;
@@ -44,18 +32,38 @@ st.markdown("""
         border-radius: 8px;
         border: 2px solid #e2e8f0;
         padding: 0.55rem 1.3rem;
+        box-shadow: 0px 4px 12px rgba(2, 132, 199, 0.4);
         transition: 0.3s;
     }
     .stButton > button:hover {
         background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 100%);
         color: #071326;
+        border-color: #38bdf8;
         transform: scale(1.03);
     }
 
-    /* Crisp White Text Visibility */
-    .stRadio label, .stTextInput label, .stNumberInput label, p, li {
+    /* Input Boxes & Text Visibility */
+    .stTextInput > div > div > input, .stNumberInput > div > div > input {
+        background-color: #0f294a !important;
         color: #ffffff !important;
+        border: 1px solid #38bdf8 !important;
+        border-radius: 6px;
+    }
+
+    /* Radio Buttons & Labels in Crisp Silver-White */
+    .stRadio label, .stTextInput label, .stNumberInput label, p, li {
+        color: #e2e8f0 !important;
         font-size: 1.05rem;
+    }
+
+    /* Progress Bar in Sky Blue */
+    .stProgress > div > div > div > div {
+        background-color: #38bdf8;
+    }
+
+    /* Dividers in Metallic Silver */
+    hr {
+        border-color: rgba(203, 213, 225, 0.25);
     }
     </style>
 """, unsafe_allow_html=True)
