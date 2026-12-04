@@ -655,7 +655,7 @@ elif st.session_state.stage == "ppdt":
             st.session_state.stage = "wat"
             st.rerun()
     else:
-        st.warning("Flash all 5 scenes above to unlock the Submit button!")
+        st.warning("Flash all 10 scenes above to unlock the Submit button!")
 # ==========================================
 # STAGE 4: WAT (Word Association Test)
 #      !!!Sainik school Ambikapur!!!
