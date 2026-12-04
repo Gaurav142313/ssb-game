@@ -6,6 +6,17 @@ st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", pa
 # --- INDIAN AIR FORCE (IAF) THEME & STYLING ---
 st.markdown("""
     <style>
+    /* Make PPDT Flash Scene Box Bright Gold/White with Bold Black Text */
+    [data-testid="stAlert"] {
+        background-color: #fef3c7 !important;
+        border: 2px solid #f59e0b !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stAlert"] p, [data-testid="stAlert"] strong {
+        color: #000000 !important;
+        font-weight: 700 !important;
+        font-size: 1.15rem !important;
+    }
     /* Main Page Background: Deep IAF Navy Blue Gradient */
     .stApp {
         background: linear-gradient(135deg, #071326 0%, #0d254c 50%, #050d1a 100%);
