@@ -152,7 +152,7 @@ st.markdown("""
 
     <div class="ticker-wrap">
         <div class="ticker-text">
-            ON THE GUIDENCE OF SAINIK SCHOOL AMBIKAPUR 
+            ON THE GUIDANCE OF SAINIK SCHOOL AMBIKAPUR 
         </div>
     </div>
 """, unsafe_allow_html=True)
