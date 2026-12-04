@@ -2,96 +2,182 @@ import streamlit as st
 import time
 
 # --- PAGE SETUP ---
-st.set_page_config(page_title="SSB Cadet Simulator(Sainik school Ambikapur)", page_icon="🎖️", layout="centered")
-# --- INDIAN AIR FORCE (IAF) THEME & STYLING ---
+st.set_page_config(
+    page_title="SSB Tactical Portal | Sainik School Ambikapur",
+    page_icon="✈️",
+    layout="centered",
+    initial_sidebar_state="expanded"
+)
+
+# --- CINEMATIC MOVING JET + IAF TACTICAL HUD STYLING ---
 st.markdown("""
     <style>
-    /* Make PPDT Flash Scene Box Bright Gold/White with Bold Black Text */
-    [data-testid="stAlert"] {
-        background-color: #fef3c7 !important;
-        border: 2px solid #f59e0b !important;
-        border-radius: 10px !important;
+    @keyframes jetFlyBy {
+        0% { transform: scale(1.0) translate(0px, 0px); }
+        50% { transform: scale(1.12) translate(-18px, -10px); }
+        100% { transform: scale(1.0) translate(0px, 0px); }
     }
-    [data-testid="stAlert"] p, [data-testid="stAlert"] strong {
-        color: #000000 !important;
-        font-weight: 700 !important;
-        font-size: 1.15rem !important;
+
+    @keyframes hudGlow {
+        0% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
+        50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.55); }
+        100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
     }
-    /* Main Page Background: Deep IAF Navy Blue Gradient */
+
+    /* Animated Full-Screen Fighter Jet Layer */
+    .stApp::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background-image: linear-gradient(rgba(5, 14, 30, 0.30), rgba(10, 28, 60, 0.40)),
+                          url("https://getwallpapers.com");
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        animation: jetFlyBy 18s ease-in-out infinite;
+    }
+
     .stApp {
-        background: linear-gradient(135deg, #071326 0%, #0d254c 50%, #050d1a 100%);
-        color: #e8eef5;
+        background: transparent !important;
+    }
+
+    /* Main Tactical Glass HUD Container */
+    .block-container {
+        background: linear-gradient(145deg, rgba(7, 19, 38, 0.80), rgba(12, 31, 61, 0.85));
+        backdrop-filter: blur(8px);
+        border-radius: 18px;
+        padding: 2.2rem !important;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1.5px solid rgba(56, 189, 248, 0.5);
+        animation: hudGlow 4s ease-in-out infinite;
+    }
+
+    /* Sidebar Styling */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #061021 0%, #0b2142 100%) !important;
+        border-right: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     /* Headings in Sky Blue & Metallic Silver */
     h1 {
         color: #38bdf8 !important;
-        text-shadow: 0px 0px 12px rgba(56, 189, 248, 0.4);
+        text-shadow: 0px 0px 14px rgba(56, 189, 248, 0.65);
         font-family: 'Trebuchet MS', sans-serif;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
     }
     h2, h3 {
-        color: #cbd5e1 !important;
+        color: #e2e8f0 !important;
         font-family: 'Trebuchet MS', sans-serif;
     }
 
-    /* Buttons styled like IAF Squadron Badges (Sky Blue & Silver) */
+    /* Custom Top Banner Badge */
+    .school-badge {
+        background: linear-gradient(90deg, rgba(2,132,199,0.25), rgba(56,189,248,0.15));
+        border-left: 4px solid #38bdf8;
+        padding: 10px 16px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        color: #e0f2fe;
+        font-weight: 600;
+    }
+
+    /* Question Cards */
+    .q-card {
+        background: rgba(15, 38, 72, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+    }
+
+    /* IAF Squadron Buttons */
     .stButton > button {
         background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
         color: #041024;
-        font-weight: bold;
+        font-weight: 800;
         border-radius: 8px;
-        border: 2px solid #e2e8f0;
-        padding: 0.55rem 1.3rem;
-        box-shadow: 0px 4px 12px rgba(2, 132, 199, 0.4);
-        transition: 0.3s;
+        border: 2px solid #f1f5f9;
+        padding: 0.6rem 1.4rem;
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        transition: all 0.25s ease;
     }
     .stButton > button:hover {
-        background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 100%);
+        background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%);
         color: #071326;
         border-color: #38bdf8;
-        transform: scale(1.03);
+        transform: translateY(-2px) scale(1.02);
     }
 
-    /* Input Boxes & Text Visibility */
+    /* Input Boxes */
     .stTextInput > div > div > input, .stNumberInput > div > div > input {
-        background-color: #0f294a !important;
+        background-color: rgba(10, 28, 56, 0.9) !important;
         color: #ffffff !important;
         border: 1px solid #38bdf8 !important;
         border-radius: 6px;
     }
 
-    /* Radio Buttons & Labels in Crisp Silver-White */
-    .stRadio label, .stTextInput label, .stNumberInput label, p, li {
-        color: #e2e8f0 !important;
-        font-size: 1.05rem;
+    /* Crisp White Text Visibility */
+    .stRadio label, .stTextInput label, .stNumberInput label, .stSelectbox label, p, li {
+        color: #f8fafc !important;
+        font-size: 1.04rem;
     }
 
-    /* Progress Bar in Sky Blue */
-    .stProgress > div > div > div > div {
-        background-color: #38bdf8;
+    /* PPDT Flash Scene & Info Box: Bright Gold/Cream with Bold Jet-Black Text */
+    [data-testid="stAlert"] {
+        background-color: #fef3c7 !important;
+        border: 2px solid #f59e0b !important;
+        border-radius: 10px !important;
     }
-
-    /* Dividers in Metallic Silver */
-    hr {
-        border-color: rgba(203, 213, 225, 0.25);
+    [data-testid="stAlert"] p, [data-testid="stAlert"] strong, [data-testid="stAlert"] li {
+        color: #000000 !important;
+        font-weight: 700 !important;
+        font-size: 1.1rem !important;
     }
     </style>
 """, unsafe_allow_html=True)
-# Initialize memory (Session State) so Streamlit remembers your score and progress
+
+# --- INITIALIZE SESSION STATE ---
 if "stage" not in st.session_state:
     st.session_state.stage = "welcome"
 if "score" not in st.session_state:
     st.session_state.score = 0
 if "name" not in st.session_state:
-    st.session_state.name = ""
+    st.session_state.name = "Cadet"
+if "house" not in st.session_state:
+    st.session_state.house = "Subroto House"
 
-# --- HEADER ---
-st.title("🎖️ SSB PREPARATION FOR CADETS ")
-st.markdown("Test your **Officer Like Qualities (OLQs)** across OIR, SRT, PPDT, and WAT!")
-st.markdown("MADE BY :- _____1378 Cdt Shrujal Suryawanshi_____")
+# --- SIDEBAR: CADET DOSSIER & PROGRESS ---
+with st.sidebar:
+    st.markdown("## 🎖️ CADET DOSSIER")
+    st.markdown(f"**Academy:** Sainik School Ambikapur")
+    st.markdown(f"**Cadet:** {st.session_state.name}")
+    st.markdown(f"**House:** {st.session_state.house}")
+    st.divider()
+    
+    st.markdown("### 📡 Mission Progress")
+    stage_map = {
+        "welcome": ("0% — Briefing Room", 0.0),
+        "oir": ("20% — Stage 1: OIR", 0.2),
+        "srt": ("45% — Stage 2: SRT", 0.45),
+        "ppdt": ("70% — Stage 3: PPDT", 0.70),
+        "wat": ("90% — Stage 4: WAT", 0.90),
+        "result": ("100% — Board Conference", 1.0)
+    }
+    label_txt, prog_val = stage_map[st.session_state.stage]
+    st.write(label_txt)
+    st.progress(prog_val)
+    
+    st.divider()
+    st.caption("🇮🇳 *Duty, Honour, Country*")
+    st.caption("✈️ *Touch the Sky with Glory*")
+
+# --- TOP HEADER BANNER ---
+st.markdown('<div class="school-badge">🇮🇳 SAINIK SCHOOL AMBIKAPUR • FUTURE OFFICERS TRAINING WING</div>', unsafe_allow_html=True)
+st.title("✈️ AFSB / SSB Cadet Simulator")
+st.markdown("*Interactive 5-Day Selection Board Assessment — Test your **Officer Like Qualities (OLQs)***")
 st.divider()
-
 # ==========================================
 # STAGE 0: WELCOME SCREEN
 #      !!!Sainik school Ambikapur!!!
