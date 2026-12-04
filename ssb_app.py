@@ -835,111 +835,117 @@ elif st.session_state.stage == "wat":
         st.rerun()
 
 # ==========================================
-# STAGE 5: FINAL SCORECARD (Updated for 450 pts)
+# STAGE 5: ULTIMATE SSB BOARD RESULT & CERTIFICATE
 # ==========================================
 elif st.session_state.stage == "result":
-    st.balloons()
-    st.subheader(f"📋 Final Board Result: Cadet {st.session_state.name}")
-    
-    total = st.session_state.score
-    # 100 (OIR) + 150 (SRT) + 100 (PPDT) + 100 (WAT) = 450
-    st.metric(label="Total SSB Score", value=f"{total} / 450")
+    import random
+    from datetime import datetime
 
-    if total >= 340:
-        st.success("🎉 **RECOMMENDED!** You demonstrated strong Officer Like Qualities (OLQs) across all 40 questions! Chest Number 1!")
-    elif total >= 225:
-        st.warning("⚠️ **CONFERENCE OUT.** Very close! Brush up on your observation and quick reasoning.")
-    else:
-        st.error("❌ **SCREENED OUT.** Keep practicing daily and try again, Cadet!")
-
-    if st.button("🔄 Restart Simulation"):
-        st.session_state.stage = "welcome"
-        st.session_state.score = 0
-        for i in range(1, 6):
-            st.session_state[f"ppdt_seen_{i}"] = False
-        st.rerun()
-
-# ==========================================
-# STAGE 5: OFFICIAL SSB BOARD RESULT & CERTIFICATE
-# ==========================================
-elif st.session_state.stage == "result":
     total = st.session_state.score
     max_score = 900  # 200 (OIR) + 300 (SRT) + 200 (PPDT) + 200 (WAT)
     pct = round((total / max_score) * 100, 1)
+
+    # Generate consistent Chest Number & Date once per result view
+    if "chest_no" not in st.session_state:
+        st.session_state.chest_no = random.randint(1, 45)
+    if "dossier_id" not in st.session_state:
+        st.session_state.dossier_id = f"SSA-{datetime.now().year}-{random.randint(1000, 9999)}"
+    today_str = datetime.now().strftime("%d %b %Y")
 
     if total >= 675:
         st.balloons()
         verdict = "RECOMMENDED (+)"
         badge_color = "#22c55e"
         border_color = "#4ade80"
+        wing_allotted = "✈️ INDIAN AIR FORCE — FLYING BRANCH (NDA)"
+        rank_title = "FUTURE FLYING OFFICER"
         title_msg = "PLUS (+) SIGN AWARDED — FIT FOR COMMISSION"
+        strength = "Decisive Leadership, Sharp Situational Awareness & High Emotional Stamina"
+        focus_area = "Maintain physical fitness and current affairs sharpness for Medicals & Merit List."
         remarks = f"Outstanding demonstration of Officer Like Qualities (OLQs) across all 80 tests! {st.session_state.name} of {st.session_state.house} has brought immense pride to Sainik School Ambikapur."
     elif total >= 450:
         verdict = "CONFERENCE OUT"
         badge_color = "#f59e0b"
         border_color = "#fbbf24"
+        wing_allotted = "🛡️ RESERVE OFFICER POOL — NDA / TES"
+        rank_title = "SENIOR CADET UNDER TRAINING"
         title_msg = "BORDERLINE PERFORMANCE — HIGH POTENTIAL"
-        remarks = f"Commendable effort across 80 questions! Sharpen your rapid observation and decisive planning to convert your next attempt into a Plus (+)."
+        strength = "Strong Moral Integrity & Good Practical Reasoning"
+        focus_area = "Improve rapid observation recall (PPDT) and speed of reaction under pressure."
+        remarks = f"Commendable effort across 80 questions! You reached the Conference room with solid OLQs—sharpen your rapid observation to convert your next attempt into a Plus (+)."
     else:
         verdict = "SCREENED OUT"
         badge_color = "#ef4444"
         border_color = "#f87171"
+        wing_allotted = "🧭 FOUNDATION TRAINING WING"
+        rank_title = "CADET IN PREPARATION"
         title_msg = "NEEDS FURTHER PRACTICE"
-        remarks = f"Every future officer starts with persistence. Keep practicing daily reasoning, quick reactions, and positive thinking!"
+        strength = "Willingness to Attempt & Self-Discipline"
+        focus_area = "Practice daily OIR reasoning puzzles, quick SRT decisions, and positive WAT framing."
+        remarks = f"Every future officer starts with persistence. Keep practicing daily reasoning, quick reactions, and positive thinking at Sainik School Ambikapur!"
 
     # --- OFFICIAL BOARD MERIT CERTIFICATE CARD ---
     st.markdown(f"""
         <div style="
-            background: linear-gradient(145deg, rgba(6, 18, 38, 0.92), rgba(13, 35, 70, 0.95));
+            background: linear-gradient(145deg, rgba(6, 18, 38, 0.94), rgba(13, 35, 70, 0.96));
             border: 3px solid {border_color};
             border-radius: 18px;
             padding: 28px;
             text-align: center;
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.4);
             margin-bottom: 20px;
         ">
+            <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px;">
+                <span>DOSSIER ID: <strong style="color:#38bdf8;">{st.session_state.dossier_id}</strong></span>
+                <span>CHEST NO: <strong style="color:#38bdf8;">#{st.session_state.chest_no}</strong></span>
+                <span>DATE: <strong style="color:#38bdf8;">{today_str}</strong></span>
+            </div>
             <p style="color: #38bdf8; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 4px;">
-                🇮🇳 SERVICES SELECTION BOARD • ASSESSMENT DOSSIER 🇮🇳
+                🇮🇳 SERVICES SELECTION BOARD • FINAL CONFERENCE DOSSIER 🇮🇳
             </p>
-            <h2 style="color: #ffffff !important; margin-top: 0; margin-bottom: 6px; font-size: 1.8rem;">
+            <h2 style="color: #ffffff !important; margin-top: 0; margin-bottom: 4px; font-size: 1.85rem;">
                 SAINIK SCHOOL AMBIKAPUR
             </h2>
-            <p style="color: #cbd5e1; font-style: italic; margin-bottom: 18px;">
+            <p style="color: #cbd5e1; font-style: italic; margin-bottom: 14px;">
                 "Duty, Honour, Country — Touch the Sky with Glory"
             </p>
-            <hr style="border-color: rgba(255,255,255,0.2); margin: 15px 0;">
-            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 2px;">CANDIDATE NAME & HOUSE</p>
-            <h3 style="color: #38bdf8 !important; font-size: 1.5rem; margin-top: 0;">
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 14px 0;">
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 2px;">CANDIDATE NAME • HOUSE • DESIGNATION</p>
+            <h3 style="color: #38bdf8 !important; font-size: 1.55rem; margin-top: 0; margin-bottom: 4px;">
                 {st.session_state.name.upper()} • {st.session_state.house.upper()}
             </h3>
+            <p style="color: #e2e8f0; font-size: 0.95rem; letter-spacing: 1.2px; margin-bottom: 10px;">
+                {rank_title} | {wing_allotted}
+            </p>
             <div style="
                 display: inline-block;
                 background-color: {badge_color};
                 color: #041024;
                 font-weight: 900;
-                font-size: 1.35rem;
-                padding: 10px 28px;
+                font-size: 1.4rem;
+                padding: 10px 30px;
                 border-radius: 50px;
-                margin: 14px 0;
+                margin: 12px 0;
                 letter-spacing: 1.5px;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+                box-shadow: 0 4px 18px rgba(0,0,0,0.45);
             ">
                 {verdict}
             </div>
-            <p style="color: #e2e8f0; font-weight: bold; letter-spacing: 1px; margin-top: 6px;">
+            <p style="color: #f8fafc; font-weight: bold; letter-spacing: 1px; margin-top: 6px;">
                 {title_msg}
             </p>
-            <p style="color: #cbd5e1; font-size: 1.02rem; max-width: 600px; margin: 12px auto 0 auto;">
+            <p style="color: #cbd5e1; font-size: 1.02rem; max-width: 620px; margin: 12px auto 0 auto;">
                 {remarks}
             </p>
         </div>
     """, unsafe_allow_html=True)
 
-    # --- METRIC CARDS ---
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Final Board Score", f"{total} / {max_score}")
+    # --- 4 METRIC CARDS ---
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Board Score", f"{total} / {max_score}")
     m2.metric("OLQ Rating", f"{pct}%")
-    m3.metric("Tests Cleared", "80 / 80")
+    m3.metric("Chest No.", f"#{st.session_state.chest_no}")
+    m4.metric("Questions", "80 / 80")
 
     st.divider()
 
@@ -959,12 +965,58 @@ elif st.session_state.stage == "result":
 
     st.divider()
 
-    # --- RESTART BUTTON (RESETS ALL 10 PPDT SCENES) ---
-    if st.button("🔄 Report Again for New SSB Attempt"):
-        st.session_state.stage = "welcome"
-        st.session_state.score = 0
-        for i in range(1, 11):
-            st.session_state[f"ppdt_seen_{i}"] = False
-        st.rerun()
+    # --- BOARD PRESIDENT'S PERSONALIZED FEEDBACK ---
+    st.subheader("🎙️ Board President's Assessment Notes")
+    fb1, fb2 = st.columns(2)
+    with fb1:
+        st.success(f"**✅ Key OLQ Strength:**\n\n{strength}")
+    with fb2:
+        st.info(f"**🎯 Next Mission Focus:**\n\n{focus_area}")
+
+    # --- DOWNLOADABLE OFFICIAL CERTIFICATE FILE ---
+    cert_text = f"""============================================================
+       SERVICES SELECTION BOARD — OFFICIAL RESULT DOSSIER
+                  SAINIK SCHOOL AMBIKAPUR
+============================================================
+Dossier ID   : {st.session_state.dossier_id}
+Date         : {today_str}
+Chest Number : #{st.session_state.chest_no}
+Cadet Name   : {st.session_state.name}
+House        : {st.session_state.house}
+------------------------------------------------------------
+Total Score  : {total} / {max_score} ({pct}%)
+Final Verdict: {verdict}
+Designation  : {rank_title}
+Service Wing : {wing_allotted}
+------------------------------------------------------------
+BOARD PRESIDENT REMARKS:
+{remarks}
+
+KEY STRENGTH : {strength}
+FOCUS AREA   : {focus_area}
+============================================================
+         "Duty, Honour, Country — Touch the Sky with Glory"
+============================================================
+"""
+
+    col_dl, col_rs = st.columns(2)
+    with col_dl:
+        st.download_button(
+            label="📥 Download Official Merit Dossier",
+            data=cert_text,
+            file_name=f"SSB_Dossier_{st.session_state.name.replace(' ', '_')}.txt",
+            mime="text/plain"
+        )
+    with col_rs:
+        if st.button("🔄 Report Again for New SSB Attempt"):
+            st.session_state.stage = "welcome"
+            st.session_state.score = 0
+            if "chest_no" in st.session_state:
+                del st.session_state.chest_no
+            if "dossier_id" in st.session_state:
+                del st.session_state.dossier_id
+            for i in range(1, 11):
+                st.session_state[f"ppdt_seen_{i}"] = False
+            st.rerun()
 
 
