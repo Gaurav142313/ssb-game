@@ -177,6 +177,7 @@ with st.sidebar:
 st.markdown('<div class="school-badge">🇮🇳 SAINIK SCHOOL AMBIKAPUR • FUTURE OFFICERS TRAINING WING</div>', unsafe_allow_html=True)
 st.title("✈️ AFSB / SSB Cadet Simulator")
 st.markdown("*Interactive 5-Day Selection Board Assessment — Test your **Officer Like Qualities (OLQs)***")
+st.markdown("MADE BY :- _1378 Cdt Shrujal Suryawanshi_ ")
 st.divider()
 # ==========================================
 # STAGE 0: WELCOME SCREEN
