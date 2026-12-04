@@ -152,8 +152,7 @@ st.markdown("""
 
     <div class="ticker-wrap">
         <div class="ticker-text">
-            ✈️ SAINIK SCHOOL AMBIKAPUR 
-               _CHARAIVETI-CHARAIVETI_
+            ON THE GUIDENCE OF SAINIK SCHOOL AMBIKAPUR 
         </div>
     </div>
 """, unsafe_allow_html=True)
@@ -323,7 +322,6 @@ with st.sidebar:
     st.caption("✈️ *Touch the Sky with Glory*")
 
 # --- TOP HEADER BANNER ---
-st.markdown('<div class="school-badge">🇮🇳 SAINIK SCHOOL AMBIKAPUR • FUTURE OFFICERS TRAINING WING</div>', unsafe_allow_html=True)
 st.title("✈️ AFSB / SSB Cadet Simulator")
 st.markdown("*Interactive 5-Day Selection Board Assessment — Test your **Officer Like Qualities (OLQs)***")
 st.markdown("MADE BY :- 1378 Cdt Shrujal Suryawanshi")
