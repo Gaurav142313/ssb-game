@@ -152,7 +152,7 @@ st.markdown("""
 
     <div class="ticker-wrap">
         <div class="ticker-text">
-            ON THE GUIDANCE OF **SAINIK SCHOOL AMBIKAPUR** 
+            ON THE GUIDANCE OF SAINIK SCHOOL AMBIKAPUR
         </div>
     </div>
 """, unsafe_allow_html=True)
@@ -662,7 +662,7 @@ elif st.session_state.stage == "srt":
         "Consult a doctor immediately, take proper rest and medication, revise key notes lightly, and appear confidently for the exam.",
         "Study all night without sleeping to make up for lost time."
     ])
-    if st.button("Submit All 10 Reactions ➡️"):
+    if st.button("Submit All 20 Reactions ➡️"):
         # Situation 1
         if "help him up" in s1: st.session_state.score += 15
         elif "whole day" in s1: st.session_state.score += 5
