@@ -322,7 +322,7 @@ with st.sidebar:
     st.caption("✈️ *Touch the Sky with Glory*")
 
 # --- TOP HEADER BANNER ---
-st.title("SSB/✈️ AFSB Cadet Simulator")
+st.title(" SSB /✈️ AFSB Cadet Simulator")
 st.markdown("*Interactive 5-Day Selection Board Assessment — Test your **Officer Like Qualities (OLQs)***")
 st.markdown("MADE BY :- 1378 Cdt Shrujal Suryawanshi , 1600 Cdt Yoshit Sahu")
 st.divider()
