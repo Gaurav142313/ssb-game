@@ -5,7 +5,7 @@ import time
 st.set_page_config(
     page_title="SSB Tactical Portal | Sainik School Ambikapur",
     page_icon="✈️",
-    layout="wide",
+    layout="centered",
     initial_sidebar_state="expanded"
 )
 # --- ULTRA DEFENCE DECORATION PACK (FONTS, RADAR, TICKER & HUD CARDS) ---
