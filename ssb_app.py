@@ -5,7 +5,7 @@ import time
 st.set_page_config(
     page_title="SSB Tactical Portal | Sainik School Ambikapur",
     page_icon="✈️",
-    layout="centered",
+    layout="wide",
     initial_sidebar_state="expanded"
 )
 # --- ULTRA DEFENCE DECORATION PACK (FONTS, RADAR, TICKER & HUD CARDS) ---
@@ -322,7 +322,7 @@ with st.sidebar:
     st.caption("✈️ *Touch the Sky with Glory*")
 
 # --- TOP HEADER BANNER ---
-st.title("✈️ AFSB / SSB Cadet Simulator")
+st.title("SSB/✈️ AFSB Cadet Simulator")
 st.markdown("*Interactive 5-Day Selection Board Assessment — Test your **Officer Like Qualities (OLQs)***")
 st.markdown("MADE BY :- 1378 Cdt Shrujal Suryawanshi , 1600 Cdt Yoshit Sahu")
 st.divider()
